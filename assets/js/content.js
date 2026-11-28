@@ -45,6 +45,8 @@ window.CONTENT = {
         'Concluí a graduação em 2024 e a pós-graduação em Engenharia de Gestão de Processos e Projetos em 2025. Hoje curso uma segunda pós, em Engenharia de Operações Industriais, e busco atuar em Engenharia de Processos, Melhoria Contínua, Excelência Operacional ou Coordenação de Operações.',
         'Meu próximo passo é unir melhoria contínua e dados: estudo estatística, Minitab, Power BI e IA para encontrar e medir perdas no processo com mais precisão, e por isso começo em janeiro de 2027 uma pós em Data Science e Machine Learning.',
       ],
+      keywords: 'Na prática, aplico Lean Manufacturing, Six Sigma (DMAIC, Green Belt), SMED, Kaizen, PDCA, VSM, Trabalho Padronizado, balanceamento de linha, Takt Time, análise de causa raiz (Ishikawa, Pareto e 5 Porquês), 5W2H, 5S, TPM e OEE, Kanban e Poka-Yoke, com gestão por indicadores (KPIs), liderança de equipes e segurança operacional. Para analisar e documentar processos, uso BPMN com Bizagi, Excel avançado com Power Query, Power BI, MS Project e IA generativa aplicada à análise de dados.',
+      pipe: { alt: 'Tubo flexível para Óleo & Gás em corte, mostrando as camadas metálicas e poliméricas', caption: 'Tubo flexível para Óleo & Gás, o produto que ajudei a fabricar por mais de 11 anos.' },
       facts: [
         { value: '11+ anos', label: 'na fabricação de tubos flexíveis para Óleo & Gás' },
         { value: '4 anos', label: 'de Operador de Produção I a Operador Líder (2013 a 2017)' },
@@ -98,6 +100,11 @@ window.CONTENT = {
         view: 'Ver carta',
         alt: 'Carta de reconhecimento da NOV Flexibles a Edson Junior de Oliveira, de 29 de novembro de 2021, assinada pelo gerente da área',
       },
+      video: {
+        title: 'Setor de Armadura de Tração',
+        caption: 'Setor de Armadura de Tração da NOV Flexibles, onde atuei como Operador Líder conduzindo equipes e projetos de melhoria contínua, como a redução do tempo de setup nas trocas de bobinas.',
+        label: 'Reproduzir vídeo do setor de Armadura de Tração',
+      },
       items: [
         {
           id: 'setup',
@@ -147,7 +154,12 @@ window.CONTENT = {
     },
     experience: {
       title: 'Experiência',
-      lead: 'Mais de 11 anos na NOV Flexibles (National Oilwell Varco), no setor de Óleo & Gás, de setembro de 2013 a dezembro de 2024. Desde 2025, me dedico à especialização em Operações Industriais e a certificações em Lean e Six Sigma.',
+      lead: 'Mais de 11 anos na NOV Flexibles (National Oilwell Varco), no setor de Óleo & Gás, de setembro de 2013 a dezembro de 2024. Desde 2025, aprofundo minha formação com duas pós-graduações, em Gestão de Processos e Projetos e em Operações Industriais, e com especializações em Lean Six Sigma, melhoria de processos e aplicação de inteligência artificial à operação.',
+      video: {
+        caption: 'Conheça a NOV Flexibles, multinacional do setor de Óleo & Gás onde construí mais de 11 anos de carreira: comecei no chão de fábrica e cheguei à liderança de equipes e à melhoria contínua, com foco em produtividade, redução de desperdícios, qualidade e segurança.',
+        credit: 'Vídeo institucional: NOV',
+        label: 'Reproduzir vídeo institucional da NOV Flexibles',
+      },
       items: [
         {
           role: "Operador Líder", sub: '', company: "National Oilwell Varco · NOV Flexibles", place: "Fabricação de tubos flexíveis",
@@ -315,6 +327,8 @@ window.CONTENT = {
         "I earned my engineering degree in 2024 and a postgraduate degree in Process and Project Management Engineering in 2025. I'm now taking a second postgraduate program, in Industrial Operations Engineering, and I'm looking for roles in Process Engineering, Continuous Improvement, Operational Excellence or Operations Coordination.",
         'My next step is to bring continuous improvement and data together: I study statistics, Minitab, Power BI and AI to find and measure process losses more precisely, which is why I start a postgraduate program in Data Science and Machine Learning in January 2027.',
       ],
+      keywords: 'In practice, I apply Lean Manufacturing, Six Sigma (DMAIC, Green Belt), SMED, Kaizen, PDCA, VSM, Standardized Work, line balancing, Takt Time, root cause analysis (Ishikawa, Pareto and 5 Whys), 5W2H, 5S, TPM and OEE, Kanban and Poka-Yoke, with KPI-based management, team leadership and operational safety. To analyze and document processes, I use BPMN with Bizagi, advanced Excel with Power Query, Power BI, MS Project and generative AI applied to data analysis.',
+      pipe: { alt: 'Cutaway of an Oil & Gas flexible pipe, showing its metal and polymer layers', caption: 'An Oil & Gas flexible pipe, the product I helped manufacture for more than 11 years.' },
       facts: [
         { value: '11+ years', label: 'in flexible pipe manufacturing for Oil & Gas' },
         { value: '4 years', label: 'from Production Operator I to Lead Operator (2013 to 2017)' },
@@ -368,6 +382,11 @@ window.CONTENT = {
         view: 'View letter',
         alt: 'NOV Flexibles recognition letter to Edson Junior de Oliveira, dated November 29, 2021, signed by the area manager (in Portuguese)',
       },
+      video: {
+        title: 'Tensile Armor area',
+        caption: 'The Tensile Armor area at NOV Flexibles, where I worked as Lead Operator, leading teams and continuous improvement projects such as reducing setup time in coil changeovers.',
+        label: 'Play video of the Tensile Armor area',
+      },
       items: [
         {
           id: 'setup',
@@ -417,7 +436,12 @@ window.CONTENT = {
     },
     experience: {
       title: 'Experience',
-      lead: 'More than 11 years at NOV Flexibles (National Oilwell Varco), in the Oil & Gas sector, from September 2013 to December 2024. Since 2025 I have focused on specializing in Industrial Operations and on Lean and Six Sigma certifications.',
+      lead: 'More than 11 years at NOV Flexibles (National Oilwell Varco), in the Oil & Gas sector, from September 2013 to December 2024. Since 2025 I have been deepening my education with two postgraduate programs, in Process and Project Management and in Industrial Operations, and with specializations in Lean Six Sigma, process improvement and the application of artificial intelligence to operations.',
+      video: {
+        caption: 'Meet NOV Flexibles, the Oil & Gas multinational where I built a career of more than 11 years: I started on the shop floor and grew into team leadership and continuous improvement, focused on productivity, waste reduction, quality and safety.',
+        credit: 'Corporate video: NOV',
+        label: 'Play NOV Flexibles corporate video',
+      },
       items: [
         {
           role: "Lead Operator", sub: '', company: "National Oilwell Varco · NOV Flexibles", place: "Flexible pipe manufacturing",

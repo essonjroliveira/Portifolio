@@ -51,7 +51,7 @@
   /* ---------- partes da página ---------- */
   function navLinks(c) {
     return [
-      ['#sobre', c.nav.about], ['#competencias', c.nav.skills], ['#projetos', c.nav.projects], ['#ia', c.nav.ai],
+      ['#sobre', c.nav.about], ['#projetos', c.nav.projects], ['#ia', c.nav.ai],
       ['#experiencia', c.nav.experience], ['#formacao', c.nav.education], ['#certificacoes', c.nav.certs], ['#contato', c.nav.contact],
     ].map(function (l) { return '<a href="' + l[0] + '">' + esc(l[1]) + '</a>'; }).join('');
   }
@@ -125,14 +125,19 @@
     return '<section id="sobre" class="section" aria-labelledby="t-sobre"><div class="wrap reveal">' +
       sectionHead('01', a.title, '', 't-sobre') +
       '<div class="about-grid">' +
-        '<div class="about-text">' + a.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
-        '<div class="facts">' + a.facts.map(function (f) {
+        '<div class="about-text">' + a.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+          '<p class="about-keywords">' + esc(a.keywords) + '</p></div>' +
+        '<div class="about-side"><div class="facts">' + a.facts.map(function (f) {
           // o número do início ("11+ anos") faz a mesma contagem dos números dos projetos
           var m = String(f.value).match(/^(\d+)(.*)$/);
           var num = m ? '<span class="count" data-to="' + m[1] + '" data-from="0" data-suffix="' + esc(m[2]) + '">' + esc(f.value) + '</span>' : esc(f.value);
           return '<div class="card fact"><b>' + num + '</b><span>' + esc(f.label) + '</span></div>';
         }).join('') + '</div>' +
-      '</div></div></section>';
+        // tubo flexível com fundo transparente: combina com o tema claro e o escuro
+        '<figure class="pipe"><picture><source type="image/webp" srcset="assets/img/tubo-flexivel-600.webp 600w, assets/img/tubo-flexivel-857.webp 857w" sizes="(max-width: 860px) 90vw, 400px">' +
+          '<img src="assets/img/tubo-flexivel-600.png" srcset="assets/img/tubo-flexivel-600.png 600w, assets/img/tubo-flexivel-857.png 857w" sizes="(max-width: 860px) 90vw, 400px" width="857" height="761" alt="' + esc(a.pipe.alt) + '" loading="lazy" decoding="async"></picture>' +
+          '<figcaption>' + esc(a.pipe.caption) + '</figcaption></figure>' +
+      '</div></div></div></section>';
   }
 
   function value(c) {
@@ -147,21 +152,6 @@
   function moreBtn(c, hidden, cls) {
     return '<button type="button" class="btn more-btn ' + (cls || '') + '" aria-expanded="false" data-more="' + hidden + '">' +
       '<span>' + esc(c.ui.more) + ' (' + hidden + ')</span>' + I.chevron + '</button>';
-  }
-
-  function skills(c) {
-    var s = c.skills, VIS = 2, hidden = Math.max(0, s.groups.length - VIS);
-    return '<section id="competencias" class="section" aria-labelledby="t-comp"><div class="wrap reveal">' +
-      sectionHead('03', s.title, s.lead, 't-comp') +
-      '<div class="card skills collapsible">' + s.groups.map(function (g, i) {
-        return '<div class="skill-row' + (i >= VIS ? ' extra' : '') + '">' +
-          '<h3>' + esc(g.title) + '</h3>' +
-          '<div><ul class="chips">' + g.items.map(function (it) { return '<li class="chip">' + esc(it) + '</li>'; }).join('') + '</ul>' +
-          '<p class="skill-note"><b>' + esc(g.note.label) + ':</b> ' + esc(g.note.text) + '</p></div>' +
-        '</div>';
-      }).join('') + '</div>' +
-      (hidden ? moreBtn(c, hidden, 'mobile-only') : '') +
-    '</div></section>';
   }
 
   function figure(f, big) {
@@ -198,7 +188,7 @@
   function aiPath(c) {
     var a = c.ai;
     return '<section id="ia" class="section" aria-labelledby="t-ia"><div class="wrap reveal">' +
-      sectionHead('05', a.title, a.lead, 't-ia') +
+      sectionHead('04', a.title, a.lead, 't-ia') +
       '<ol class="ai-path">' + a.steps.map(function (x) {
         return '<li class="' + (x.done ? 'done' : 'next') + '">' +
           '<span class="ai-dot" aria-hidden="true">' + (x.done ? CHECK : SPARK) + '</span>' +
@@ -233,6 +223,19 @@
     '</div>';
   }
 
+  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>';
+  function videoBlock(v, name, w, h, title) {
+    return '<figure class="video-block reveal">' +
+      (title ? '<h3 class="video-title">' + esc(title) + '</h3>' : '') +
+      '<div class="video-frame" style="aspect-ratio:' + w + ' / ' + h + '">' +
+        '<video preload="none" playsinline width="' + w + '" height="' + h + '" poster="assets/img/' + name + '-poster.jpg">' +
+          '<source src="assets/video/' + name + '.mp4" type="video/mp4"></video>' +
+        '<button type="button" class="video-play" data-play aria-label="' + esc(v.label) + '">' + PLAY + '</button>' +
+      '</div>' +
+      '<figcaption>' + esc(v.caption) + (v.credit ? '<small>' + esc(v.credit) + '</small>' : '') + '</figcaption>' +
+    '</figure>';
+  }
+
   function letterModal(c) {
     var r = c.projects.recognition;
     return '<button type="button" class="modal-close" aria-label="' + esc(c.projects.close) + '">' + I.close + '</button>' +
@@ -244,11 +247,12 @@
   function projects(c) {
     var P = c.projects, hidden = P.items.length - 3;
     return '<section id="projetos" class="section" aria-labelledby="t-proj"><div class="wrap">' +
-      '<div class="reveal">' + sectionHead('04', P.title, P.lead, 't-proj') + '</div>' +
+      '<div class="reveal">' + sectionHead('03', P.title, P.lead, 't-proj') + '</div>' +
       '<div class="projects">' + projectsGrid(c) + '</div>' +
       (hidden > 0 ? '<div class="more-projects"><button type="button" class="btn more-projects-btn" aria-expanded="' + state.allProjects + '">' +
         '<span>' + esc(state.allProjects ? P.less : P.more + ' (' + hidden + ')') + '</span>' + I.chevron + '</button></div>' : '') +
       recognition(P.recognition) +
+      videoBlock(P.video, 'armadura-tracao', 1280, 718, P.video.title) +
     '</div>' +
     '<dialog class="card modal" id="project-modal" aria-labelledby="modal-title"></dialog>' +
     '</section>';
@@ -270,7 +274,7 @@
   function experience(c) {
     var e = c.experience, VIS = 3, hidden = Math.max(0, e.items.length - VIS);
     return '<section id="experiencia" class="section" aria-labelledby="t-exp"><div class="wrap reveal">' +
-      sectionHead('06', e.title, e.lead, 't-exp') +
+      sectionHead('05', e.title, e.lead, 't-exp') +
       '<ol class="exp-list collapsible always">' + e.items.map(function (x, i) {
         return '<li class="card exp' + (i >= VIS ? ' extra' : '') + '">' +
           '<div class="exp-head"><h3>' + esc(x.role) + (x.sub ? '<span class="role-sub">' + esc(x.sub) + '</span>' : '') + '</h3><small>' + esc(x.period) + '</small></div>' +
@@ -279,13 +283,14 @@
         '</li>';
       }).join('') + '</ol>' +
       (hidden ? moreBtn(c, hidden, 'always') : '') +
+      videoBlock(e.video, 'nov-flexibles', 908, 512) +
     '</div></section>';
   }
 
   function education(c) {
     var e = c.education;
     return '<section id="formacao" class="section" aria-labelledby="t-form"><div class="wrap reveal">' +
-      sectionHead('07', e.title, '', 't-form') +
+      sectionHead('06', e.title, '', 't-form') +
       '<div class="card degrees">' + e.degrees.map(function (d) {
         return '<div class="degree"><b>' + esc(d.course) + '</b><span>' + esc(d.school) + '</span>' +
           (d.period ? '<small>' + esc(d.period) + '</small>' : '') +
@@ -310,7 +315,7 @@
     var s = c.certs, k = s.courses;
     var total = k.groups.reduce(function (n, g) { return n + g.items.length; }, 0);
     return '<section id="certificacoes" class="section" aria-labelledby="t-cert"><div class="wrap reveal">' +
-      sectionHead('08', s.title, s.lead, 't-cert') +
+      sectionHead('07', s.title, s.lead, 't-cert') +
       '<div class="card certs">' + s.groups.map(function (g) {
         return '<div class="cert-group"><h3>' + esc(g.title) + '<span>' + g.items.length + '</span></h3>' + certList(g.items) + '</div>';
       }).join('') + '</div>' +
@@ -330,7 +335,7 @@
           '<source type="image/webp" srcset="assets/img/edson-contato-320.webp 1x, assets/img/edson-contato-640.webp 2x">' +
           '<img src="assets/img/edson-contato-320.jpg" srcset="assets/img/edson-contato-320.jpg 1x, assets/img/edson-contato-640.jpg 2x" width="160" height="160" alt="' + esc(k.photoAlt) + '" loading="lazy" decoding="async">' +
         '</picture><span class="contact-open"><span class="dot" aria-hidden="true"></span>' + esc(c.hero.status) + '</span></div>' +
-        '<p class="eyebrow">09</p><h2 class="h2" id="t-cont">' + esc(k.title) + '</h2>' +
+        '<h2 class="h2" id="t-cont">' + esc(k.title) + '</h2>' +
         '<p class="contact-text">' + esc(k.text) + '</p>' +
         '<div class="contact-actions"><div class="contact-main">' +
           '<a class="btn primary" href="' + LINKS.whatsapp + '"' + ext(c, k.whats + ' ' + whatsText()) + '>' + I.chat + esc(k.whats) + '</a>' +
@@ -359,7 +364,7 @@
     var y = window.scrollY;
     document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
     document.title = c.meta.title;
-    app.innerHTML = header(c) + '<main id="conteudo">' + hero(c) + about(c) + value(c) + skills(c) + projects(c) + aiPath(c) +
+    app.innerHTML = header(c) + '<main id="conteudo">' + hero(c) + about(c) + value(c) + projects(c) + aiPath(c) +
       experience(c) + education(c) + certs(c) + contact(c) + '</main>' + footer(c);
     bind(c);
     if (y) window.scrollTo(0, y);
@@ -402,6 +407,22 @@
         btn.setAttribute('aria-expanded', String(open));
         label.textContent = open ? c.ui.less : c.ui.more + ' (' + n + ')';
         if (!open) btn.closest('section').scrollIntoView({ block: 'start' });
+      });
+    });
+
+    // vídeos: o primeiro toque no play liga os controles nativos e toca com som
+    app.querySelectorAll('[data-play]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.parentNode.querySelector('video');
+        v.controls = true; b.hidden = true;
+        var p = v.play(); if (p && p.catch) p.catch(function () { /* o navegador bloqueou; os controles ficam visíveis */ });
+        v.focus();
+      });
+    });
+    // só um vídeo tocando por vez
+    app.querySelectorAll('.video-frame video').forEach(function (v) {
+      v.addEventListener('play', function () {
+        app.querySelectorAll('.video-frame video').forEach(function (o) { if (o !== v) o.pause(); });
       });
     });
 
@@ -505,7 +526,7 @@
         });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['sobre', 'competencias', 'projetos', 'ia', 'experiencia', 'formacao', 'certificacoes', 'contato'].forEach(function (id) {
+    ['sobre', 'projetos', 'ia', 'experiencia', 'formacao', 'certificacoes', 'contato'].forEach(function (id) {
       var s = document.getElementById(id); if (s) io.observe(s);
     });
   }

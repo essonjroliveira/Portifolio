@@ -431,3 +431,33 @@ svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColo
   .ai-dot svg { width: 14px; height: 14px; }
   .ai-step { padding: 16px; }
 }
+
+/* =========================================================
+   Sobre: palavras-chave e tubo flexível; vídeos de Projetos e Experiência
+   ========================================================= */
+.about-text p.about-keywords { margin-top: 2px; padding: 16px 18px; border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0; color: var(--ink-2); font-size: 15px; line-height: 1.65; }
+.about-side { display: grid; gap: 22px; }
+.pipe { margin: 0; display: grid; justify-items: center; gap: 10px; }
+.pipe img { width: 100%; max-width: 400px; height: auto;
+  /* esfuma a borda reta de baixo do recorte, para o tubo "sair" do fundo */
+  -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%); mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
+  filter: drop-shadow(0 18px 26px rgba(14, 32, 56, .22)); }
+.pipe figcaption { font-size: 13.5px; color: var(--muted); text-align: center; max-width: 36ch; line-height: 1.45; }
+
+.video-block { margin: 32px 0 0; display: grid; gap: 14px; }
+.video-title { font: 700 20px/1.25 var(--display); letter-spacing: -.012em; color: var(--ink); }
+.video-frame { position: relative; width: 100%; max-width: 100%; border-radius: 16px; overflow: hidden; background: #000; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+.video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 84px; height: 84px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center; background: var(--accent); color: #141311;
+  box-shadow: 0 0 0 10px rgba(217, 164, 65, .25), 0 18px 40px -12px rgba(0, 0, 0, .6); transition: transform .2s, box-shadow .2s; }
+.video-play svg { width: 34px; height: 34px; margin-left: 5px; fill: currentColor; stroke: none; }
+.video-play:hover { transform: scale(1.06); box-shadow: 0 0 0 14px rgba(217, 164, 65, .3), 0 18px 40px -12px rgba(0, 0, 0, .6); }
+.video-play:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 4px; }
+.video-block figcaption { color: var(--ink-2); font-size: 15.5px; line-height: 1.6; max-width: 78ch; }
+.video-block figcaption small { display: block; margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+#experiencia .more-btn + .video-block { margin-top: 36px; }
+@media (max-width: 520px) {
+  .video-play { width: 64px; height: 64px; }
+  .video-play svg { width: 26px; height: 26px; }
+}
