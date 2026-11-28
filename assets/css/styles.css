@@ -461,3 +461,22 @@ svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColo
   .video-play { width: 64px; height: 64px; }
   .video-play svg { width: 26px; height: 26px; }
 }
+
+/* estados do vídeo: parado (capa + play grande), tocando (só a pausa no canto), pausado (botão de continuar) */
+.video-frame video { cursor: pointer; }
+.video-frame.is-idle video { cursor: default; }
+.video-frame:not(.is-idle) .video-play { display: none; }
+.video-toggle { position: absolute; left: 14px; bottom: 16px; width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25);
+  display: grid; place-items: center; cursor: pointer; color: #FFFFFF; background: rgba(8, 20, 38, .62);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: opacity .25s, background .2s; }
+.video-toggle svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
+.video-toggle .i-play { margin-left: 3px; }
+.video-frame.is-idle .video-toggle { display: none; }
+.video-frame.is-playing .video-toggle .i-play, .video-frame.is-paused .video-toggle .i-pause { display: none; }
+.video-frame.is-paused .video-toggle { background: var(--accent); color: #141311; border-color: transparent; }
+.video-toggle:hover { background: rgba(8, 20, 38, .8); }
+.video-frame.is-paused .video-toggle:hover { background: var(--accent); }
+.video-toggle:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.video-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .18); }
+.video-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+.video-frame.is-idle .video-progress { display: none; }

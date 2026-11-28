@@ -21,7 +21,7 @@ window.CONTENT = {
       ai: 'IA', education: 'Formação', certs: 'Certificações', contact: 'Contato',
       menu: 'Menu', close: 'Fechar menu', theme: 'Tema', system: 'Sistema', light: 'Claro', dark: 'Escuro', language: 'Idioma',
     },
-    ui: { skip: 'Pular para o conteúdo', more: 'Ver mais', less: 'Ver menos', newTab: '(abre em nova aba)', top: 'Voltar ao topo' },
+    ui: { skip: 'Pular para o conteúdo', more: 'Ver mais', less: 'Ver menos', newTab: '(abre em nova aba)', top: 'Voltar ao topo', pauseVideo: 'Pausar vídeo', resumeVideo: 'Continuar vídeo' },
     hero: {
       kicker: 'Engenharia de Processos e Melhoria Contínua, com dados e IA aplicados à operação',
       title: 'Do chão de fábrica à melhoria contínua.',
@@ -285,7 +285,7 @@ window.CONTENT = {
     contact: {
       title: 'Vamos conversar',
       photoAlt: 'Foto de Edson Junior de Oliveira, sorrindo, de camisa azul',
-      text: 'Estou disponível para oportunidades em Engenharia de Processos, Melhoria Contínua e Excelência Operacional. Fale comigo pelo WhatsApp, LinkedIn ou E-mail.',
+      text: 'Estou disponível para oportunidades em Processos, Melhoria Contínua, Qualidade e Excelência Operacional. Fale comigo pelo WhatsApp, LinkedIn ou E-mail.',
       whats: 'Contato WhatsApp',
       email: 'E-mail',
       cv: 'Baixar currículo',
@@ -303,7 +303,7 @@ window.CONTENT = {
       ai: 'AI', education: 'Education', certs: 'Certifications', contact: 'Contact',
       menu: 'Menu', close: 'Close menu', theme: 'Theme', system: 'System', light: 'Light', dark: 'Dark', language: 'Language',
     },
-    ui: { skip: 'Skip to content', more: 'Show more', less: 'Show less', newTab: '(opens in a new tab)', top: 'Back to top' },
+    ui: { skip: 'Skip to content', more: 'Show more', less: 'Show less', newTab: '(opens in a new tab)', top: 'Back to top', pauseVideo: 'Pause video', resumeVideo: 'Resume video' },
     hero: {
       kicker: 'Process Engineering and Continuous Improvement, with data and AI applied to operations',
       title: 'From the shop floor to continuous improvement.',
@@ -567,7 +567,7 @@ window.CONTENT = {
     contact: {
       title: "Let's talk",
       photoAlt: 'Photo of Edson Junior de Oliveira, smiling, in a blue shirt',
-      text: "I'm available for roles in Process Engineering, Continuous Improvement and Operational Excellence. Reach me on WhatsApp, LinkedIn or email.",
+      text: "I'm available for roles in Processes, Continuous Improvement, Quality and Operational Excellence. Reach me on WhatsApp, LinkedIn or email.",
       whats: 'Contact on WhatsApp',
       email: 'Email',
       cv: 'Download résumé',

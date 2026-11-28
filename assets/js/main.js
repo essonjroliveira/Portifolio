@@ -223,7 +223,8 @@
     '</div>';
   }
 
-  var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>';
+  var PLAY = '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>';
+  var PAUSE = '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>';
   function videoBlock(v, name, w, h, title) {
     return '<figure class="video-block reveal">' +
       (title ? '<h3 class="video-title">' + esc(title) + '</h3>' : '') +
@@ -231,6 +232,8 @@
         '<video preload="none" playsinline width="' + w + '" height="' + h + '" poster="assets/img/' + name + '-poster.jpg">' +
           '<source src="assets/video/' + name + '.mp4" type="video/mp4"></video>' +
         '<button type="button" class="video-play" data-play aria-label="' + esc(v.label) + '">' + PLAY + '</button>' +
+        '<button type="button" class="video-toggle" data-toggle aria-label="' + esc(CONTENT[state.lang].ui.pauseVideo) + '">' + PAUSE + PLAY + '</button>' +
+        '<span class="video-progress" aria-hidden="true"><i></i></span>' +
       '</div>' +
       '<figcaption>' + esc(v.caption) + (v.credit ? '<small>' + esc(v.credit) + '</small>' : '') + '</figcaption>' +
     '</figure>';
@@ -362,6 +365,7 @@
   function render() {
     var c = CONTENT[state.lang];
     var y = window.scrollY;
+    app.querySelectorAll('video').forEach(function (v) { v.pause(); });  // nada de som tocando depois de trocar o idioma
     document.documentElement.lang = state.lang === 'pt' ? 'pt-BR' : 'en';
     document.title = c.meta.title;
     app.innerHTML = header(c) + '<main id="conteudo">' + hero(c) + about(c) + value(c) + projects(c) + aiPath(c) +
@@ -410,21 +414,42 @@
       });
     });
 
-    // vídeos: o primeiro toque no play liga os controles nativos e toca com som
-    app.querySelectorAll('[data-play]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var v = b.parentNode.querySelector('video');
-        v.controls = true; b.hidden = true;
-        var p = v.play(); if (p && p.catch) p.catch(function () { /* o navegador bloqueou; os controles ficam visíveis */ });
-        v.focus();
+    // vídeos: estado inicial com a capa e o play grande; tocando, só o botão de pausa no canto;
+    // ao terminar, volta ao estado inicial; ao sair da tela, pausa sozinho
+    var frames = app.querySelectorAll('.video-frame');
+    function setState(f, st) {
+      f.classList.remove('is-idle', 'is-playing', 'is-paused'); f.classList.add('is-' + st);
+      var t = f.querySelector('[data-toggle]');
+      t.setAttribute('aria-label', st === 'playing' ? c.ui.pauseVideo : c.ui.resumeVideo);
+    }
+    frames.forEach(function (f) {
+      var v = f.querySelector('video'), bar = f.querySelector('.video-progress i');
+      setState(f, 'idle');
+      function start() {
+        frames.forEach(function (o) { if (o !== f) o.querySelector('video').pause(); });  // um vídeo por vez
+        var p = v.play(); if (p && p.catch) p.catch(function () { setState(f, 'paused'); });
+      }
+      f.querySelector('[data-play]').addEventListener('click', start);
+      f.querySelector('[data-toggle]').addEventListener('click', function () { if (v.paused) start(); else v.pause(); });
+      v.addEventListener('click', function () { if (!f.classList.contains('is-idle')) { if (v.paused) start(); else v.pause(); } });
+      v.addEventListener('play', function () { setState(f, 'playing'); });
+      v.addEventListener('pause', function () { if (!v.ended && !f.classList.contains('is-idle')) setState(f, 'paused'); });
+      v.addEventListener('timeupdate', function () { if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')'; });
+      v.addEventListener('ended', function () {
+        setState(f, 'idle'); bar.style.transform = 'scaleX(0)';
+        v.load();  // volta para a capa, parado, com o play grande
+        f.querySelector('[data-play]').focus();
       });
     });
-    // só um vídeo tocando por vez
-    app.querySelectorAll('.video-frame video').forEach(function (v) {
-      v.addEventListener('play', function () {
-        app.querySelectorAll('.video-frame video').forEach(function (o) { if (o !== v) o.pause(); });
-      });
-    });
+    if ('IntersectionObserver' in window) {
+      var vio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          var v = en.target.querySelector('video');
+          if (!en.isIntersecting && !v.paused) v.pause();
+        });
+      }, { threshold: 0.15 });
+      frames.forEach(function (f) { vio.observe(f); });
+    }
 
     // "Ver mais projetos"
     var moreProj = app.querySelector('.more-projects-btn');
