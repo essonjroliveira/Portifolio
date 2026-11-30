@@ -192,7 +192,7 @@
       '<ol class="ai-path">' + a.steps.map(function (x) {
         return '<li class="' + (x.done ? 'done' : 'next') + '">' +
           '<span class="ai-dot" aria-hidden="true">' + (x.done ? CHECK : SPARK) + '</span>' +
-          '<div class="card ai-step"><div class="ai-step-head"><small>' + esc(x.when) + '</small>' +
+          '<div class="card ai-step"><div class="ai-step-head">' + (x.when ? '<small>' + esc(x.when) + '</small>' : '') +
             '<em class="status ' + (x.done ? 'done' : 'upcoming') + '">' + esc(x.done ? a.done : a.next) + '</em></div>' +
             '<h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></div>' +
         '</li>';
@@ -236,6 +236,15 @@
         '<span class="video-progress" aria-hidden="true"><i></i></span>' +
       '</div>' +
       '<figcaption>' + esc(v.caption) + (v.credit ? '<small>' + esc(v.credit) + '</small>' : '') + '</figcaption>' +
+    '</figure>';
+  }
+
+  // foto de 2013 ao lado do logo da NOV: o começo da trajetória, logo antes do vídeo da empresa
+  function photo2013(p) {
+    return '<figure class="card start-photo reveal">' +
+      '<picture><source type="image/webp" srcset="assets/img/nov-2013-800.webp 800w, assets/img/nov-2013-1200.webp 1200w" sizes="(max-width: 860px) 92vw, 520px">' +
+        '<img src="assets/img/nov-2013-800.jpg" srcset="assets/img/nov-2013-800.jpg 800w, assets/img/nov-2013-1200.jpg 1200w" sizes="(max-width: 860px) 92vw, 520px" width="1200" height="900" alt="' + esc(p.alt) + '" loading="lazy" decoding="async"></picture>' +
+      '<figcaption><span class="start-year">' + esc(p.year) + '</span><b>' + esc(p.title) + '</b><p>' + esc(p.text) + '</p></figcaption>' +
     '</figure>';
   }
 
@@ -286,6 +295,7 @@
         '</li>';
       }).join('') + '</ol>' +
       (hidden ? moreBtn(c, hidden, 'always') : '') +
+      photo2013(e.video.photo) +
       videoBlock(e.video, 'nov-flexibles', 908, 512) +
     '</div></section>';
   }

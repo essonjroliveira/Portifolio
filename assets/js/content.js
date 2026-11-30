@@ -43,7 +43,7 @@ window.CONTENT = {
         'Sou Engenheiro de Produção e Técnico em Mecânica Industrial. Conheço o processo por dentro: operei as máquinas, inspecionei o produto, treinei pessoas e conduzi a linha.',
         'Entrei na NOV Flexibles em 2013 como operador de produção e cheguei a Operador Líder, respondendo pela liderança de equipes e pelas metas diárias de produção, segurança e qualidade. Nessa rotina desenvolvi meu trabalho em melhoria contínua, com projetos de redução de setup, tempo de ciclo e desperdício. Em 2024, atuei por três meses na planta da NOV na Dinamarca, colaborando no mapeamento do fluxo de valor, na padronização de processos e na gestão visual Lean.',
         'Concluí a graduação em 2024 e a pós-graduação em Engenharia de Gestão de Processos e Projetos em 2025. Hoje curso minha segunda pós-graduação, em Engenharia de Operações Industriais, com o objetivo de compreender a fábrica de forma integrada, para além da produção, e aprofundar a otimização de processos e a redução de desperdícios com o apoio da inteligência artificial, sempre com foco na qualidade do produto e na segurança das pessoas.',
-        'Meu próximo passo é unir melhoria contínua e dados: estudo estatística, Minitab, Power BI e IA para encontrar e medir perdas no processo com mais precisão, e por isso começo em janeiro de 2027 uma pós em Data Science e Machine Learning.',
+        'Meu próximo passo é unir melhoria contínua e dados: estudo estatística, Minitab, Power BI e IA para encontrar e medir perdas no processo com mais precisão. Já concluí a formação em Data Science & Machine Learning com IA da Asimov Academy e, em janeiro de 2027, começo a pós em Data Science e Machine Learning na XP Educação.',
       ],
       keywords: 'Na prática, aplico Lean Manufacturing, Six Sigma (DMAIC, Green Belt), SMED, Kaizen, PDCA, VSM, Trabalho Padronizado, balanceamento de linha, Takt Time, análise de causa raiz (Ishikawa, Pareto e 5 Porquês), 5W2H, 5S, TPM e OEE, Kanban e Poka-Yoke, com gestão por indicadores (KPIs), liderança de equipes e segurança operacional. Para analisar e documentar processos, uso BPMN com Bizagi, Excel avançado com Power Query, Power BI, MS Project e IA generativa aplicada à análise de dados.',
       pipe: { alt: 'Tubo flexível para Óleo & Gás em corte, mostrando as camadas metálicas e poliméricas', caption: 'Tubo flexível para Óleo & Gás, o produto que ajudei a fabricar por mais de 11 anos.' },
@@ -85,7 +85,7 @@ window.CONTENT = {
         {
           title: 'Métodos e ferramentas em formação complementar',
           items: ['Six Sigma (DMAIC), Green Belt', 'BPMN 2.0 e modelagem com Bizagi', 'Power BI', 'Excel avançado e Power Query', 'MS Project', 'IA generativa e engenharia de prompts', 'Análise de dados com IA'],
-          note: { label: 'Origem', text: 'cursos e certificações de 2025 e 2026.' },
+          note: { label: 'Origem', text: 'cursos e certificações concluídos.' },
         },
       ],
     },
@@ -158,6 +158,7 @@ window.CONTENT = {
       video: {
         caption: 'Conheça a NOV Flexibles, multinacional do setor de Óleo & Gás onde construí mais de 11 anos de carreira: comecei no chão de fábrica e cheguei à liderança de equipes e à melhoria contínua, com foco em produtividade, redução de desperdícios, qualidade e segurança.',
         credit: 'Vídeo institucional: NOV',
+        photo: { year: '2013', title: 'Onde tudo começou.', text: 'Do primeiro dia como Operador de Produção à liderança de equipes e da melhoria contínua na NOV Flexibles.', alt: 'Edson em 2013, ao lado do grande logotipo da NOV no estande da empresa na feira Rio Oil & Gas' },
         label: 'Reproduzir vídeo institucional da NOV Flexibles',
       },
       items: [
@@ -205,8 +206,8 @@ window.CONTENT = {
       lead: 'Estou unindo a experiência de chão de fábrica com dados e inteligência artificial. Esta é a minha trilha: o que já concluí e os próximos passos.',
       done: 'Concluído', next: 'Próximo passo',
       steps: [
-        { when: '2026', title: 'Fundamentos de IA generativa', text: 'Fundamentos da IA Generativa e Engenharia de Prompts (Asimov Academy), Claude Impressionador (Hashtag Treinamentos) e ChatGPT Work e Plus (Udemy).', done: true },
-        { when: '2026', title: 'Dados com IA', text: 'Análise de dados com IA (Asimov Academy), com Excel avançado, Power Query e Power BI para organizar e analisar indicadores.', done: true },
+        { when: '', title: 'Fundamentos de IA generativa', text: 'Fundamentos da IA Generativa e Engenharia de Prompts (Asimov Academy), Claude Impressionador (Hashtag Treinamentos) e ChatGPT Work e Plus (Udemy).', done: true },
+        { when: '', title: 'Dados com IA', text: 'Análise de dados com IA e formação Data Science & Machine Learning com IA (Asimov Academy), com Excel avançado, Power Query e Power BI para organizar e analisar indicadores.', done: true },
         { when: 'Janeiro de 2027', title: 'Pós-graduação em Data Science e Machine Learning com IA', text: 'XP Educação. Modelos de dados e aprendizado de máquina para prever e reduzir perdas no processo.', done: false },
         { when: 'Em construção', title: 'Laboratório de IA aplicada', text: 'Projetos demonstrativos, com dados simulados, de IA aplicada a processos: relatório de produção automático, apoio à análise de causa raiz e geração de procedimentos padrão.', done: false },
       ],
@@ -231,35 +232,36 @@ window.CONTENT = {
         {
           title: "Lean, Six Sigma e melhoria contínua",
           items: [
-            { name: "Six Sigma Green Belt", issuer: "FM2S Educação e Melhoria Contínua", date: "2026" },
-            { name: "Especialista Lean", issuer: "FM2S", date: "2026" },
-            { name: "Formação Especialista em Melhoria Contínua", issuer: "LeanPlus", date: "2026" },
-            { name: "VSM (Mapa do Fluxo de Valor)", issuer: "FM2S", date: "2026" },
+            { name: "Six Sigma Green Belt", issuer: "FM2S Educação e Melhoria Contínua" },
+            { name: "Especialista Lean", issuer: "FM2S" },
+            { name: "Formação Especialista em Melhoria Contínua", issuer: "LeanPlus" },
+            { name: "VSM (Mapa do Fluxo de Valor)", issuer: "FM2S" },
           ],
         },
         {
           title: "Qualidade, estatística e métodos",
           items: [
-            { name: "CEP (Controle Estatístico de Processo)", issuer: "FM2S", date: "2026" },
-            { name: "Análises Estatísticas no Minitab 18", issuer: "Voitto", date: "2026" },
-            { name: "Engenharia de Tempos e Métodos", issuer: "IMAM", date: "2026" },
+            { name: "CEP (Controle Estatístico de Processo)", issuer: "FM2S" },
+            { name: "Análises Estatísticas no Minitab 18", issuer: "Voitto" },
+            { name: "Engenharia de Tempos e Métodos", issuer: "IMAM" },
           ],
         },
         {
           title: "Dados",
           items: [
-            { name: "Excel Avançado e Power Query", issuer: "Superprof, aulas particulares", date: "2026" },
-            { name: "Power BI Avançado", issuer: "Superprof, aulas particulares", date: "2026" },
+            { name: "Excel Avançado e Power Query", issuer: "Superprof, aulas particulares" },
+            { name: "Power BI Avançado", issuer: "Superprof, aulas particulares" },
           ],
         },
         {
           title: "Inteligência artificial",
           items: [
-            { name: "Fundamentos da IA Generativa", issuer: "Asimov Academy", date: "2026" },
-            { name: "Engenharia de Prompts", issuer: "Asimov Academy", date: "2026" },
-            { name: "Análise de dados com IA", issuer: "Asimov Academy", date: "2026" },
-            { name: "Formação em ChatGPT Work e ChatGPT Plus", issuer: "Udemy", date: "2026" },
-            { name: "Claude Impressionador", issuer: "Hashtag Treinamentos", date: "2026" },
+            { name: "Fundamentos da IA Generativa", issuer: "Asimov Academy" },
+            { name: "Engenharia de Prompts", issuer: "Asimov Academy" },
+            { name: "Análise de dados com IA", issuer: "Asimov Academy" },
+            { name: "Formação Data Science & Machine Learning com IA", issuer: "Asimov Academy" },
+            { name: "Formação em ChatGPT Work e ChatGPT Plus", issuer: "Udemy" },
+            { name: "Claude Impressionador", issuer: "Hashtag Treinamentos" },
           ],
         },
       ],
@@ -267,13 +269,13 @@ window.CONTENT = {
         title: "Cursos complementares",
         groups: [
           { title: "Processos e planejamento", items: [
-            { name: "Metodologia Kanban", issuer: "FM2S", date: "2026" },
-            { name: "BPM, BPMN 2.0 e modelagem de processos com Bizagi", issuer: "Udemy, 3 cursos", date: "2026" },
-            { name: "MS Project Avançado", issuer: "Superprof, aulas particulares", date: "2026" },
+            { name: "Metodologia Kanban", issuer: "FM2S" },
+            { name: "BPM, BPMN 2.0 e modelagem de processos com Bizagi", issuer: "Udemy, 3 cursos" },
+            { name: "MS Project Avançado", issuer: "Superprof, aulas particulares" },
           ] },
           { title: "Liderança e gestão de pessoas", items: [
-            { name: "Curso Avançado de Liderança e Inteligência Emocional", issuer: "Leadership: a Master Class", date: "2026" },
-            { name: "Gestão de Pessoas e Liderança", issuer: "Expert Cursos", date: "2026" },
+            { name: "Curso Avançado de Liderança e Inteligência Emocional", issuer: "Leadership: a Master Class" },
+            { name: "Gestão de Pessoas e Liderança", issuer: "Expert Cursos" },
           ] },
           { title: "Segurança offshore", items: [
             { name: "T-HUET, escape de helicóptero submerso", issuer: "West Group", date: "válida até 06/2031" },
@@ -325,7 +327,7 @@ window.CONTENT = {
         "I'm a Production Engineer and an Industrial Mechanics Technician. I know the process from the inside: I ran the machines, inspected the product, trained people and led the line.",
         "I joined NOV Flexibles in 2013 as a production operator and rose to Lead Operator, responsible for team leadership and for daily production, safety and quality targets. In that routine I built my continuous improvement work, with projects that reduced setup time, cycle time and waste. In 2024 I spent three months at NOV's plant in Denmark, collaborating on value stream mapping, process standardization and Lean visual management.",
         "I earned my engineering degree in 2024 and a postgraduate degree in Process and Project Management Engineering in 2025. I'm now taking my second postgraduate program, in Industrial Operations Engineering, to understand the plant as an integrated system, beyond production, and to deepen my work in process optimization and waste reduction supported by artificial intelligence, always focused on product quality and people's safety.",
-        'My next step is to bring continuous improvement and data together: I study statistics, Minitab, Power BI and AI to find and measure process losses more precisely, which is why I start a postgraduate program in Data Science and Machine Learning in January 2027.',
+        'My next step is to bring continuous improvement and data together: I study statistics, Minitab, Power BI and AI to find and measure process losses more precisely. I have completed the Data Science & Machine Learning with AI program at Asimov Academy and, in January 2027, I start a postgraduate program in Data Science and Machine Learning at XP Educação.',
       ],
       keywords: 'In practice, I apply Lean Manufacturing, Six Sigma (DMAIC, Green Belt), SMED, Kaizen, PDCA, VSM, Standardized Work, line balancing, Takt Time, root cause analysis (Ishikawa, Pareto and 5 Whys), 5W2H, 5S, TPM and OEE, Kanban and Poka-Yoke, with KPI-based management, team leadership and operational safety. To analyze and document processes, I use BPMN with Bizagi, advanced Excel with Power Query, Power BI, MS Project and generative AI applied to data analysis.',
       pipe: { alt: 'Cutaway of an Oil & Gas flexible pipe, showing its metal and polymer layers', caption: 'An Oil & Gas flexible pipe, the product I helped manufacture for more than 11 years.' },
@@ -367,7 +369,7 @@ window.CONTENT = {
         {
           title: 'Methods and tools from further training',
           items: ['Six Sigma (DMAIC), Green Belt', 'BPMN 2.0 and modeling with Bizagi', 'Power BI', 'Advanced Excel and Power Query', 'MS Project'],
-          note: { label: 'Source', text: 'courses and certifications from 2025 and 2026.' },
+          note: { label: 'Source', text: 'completed courses and certifications.' },
         },
       ],
     },
@@ -440,6 +442,7 @@ window.CONTENT = {
       video: {
         caption: 'Meet NOV Flexibles, the Oil & Gas multinational where I built a career of more than 11 years: I started on the shop floor and grew into team leadership and continuous improvement, focused on productivity, waste reduction, quality and safety.',
         credit: 'Corporate video: NOV',
+        photo: { year: '2013', title: 'Where it all began.', text: 'From my first day as a Production Operator to leading teams and continuous improvement at NOV Flexibles.', alt: 'Edson in 2013, next to the large NOV logo at the company booth at the Rio Oil & Gas trade show' },
         label: 'Play NOV Flexibles corporate video',
       },
       items: [
@@ -487,8 +490,8 @@ window.CONTENT = {
       lead: "I'm bringing my shop floor experience together with data and artificial intelligence. This is my path: what I've completed and what comes next.",
       done: 'Completed', next: 'Next step',
       steps: [
-        { when: '2026', title: 'Generative AI fundamentals', text: 'Generative AI Fundamentals and Prompt Engineering (Asimov Academy), Claude Impressionador (Hashtag Treinamentos) and ChatGPT Work and Plus (Udemy).', done: true },
-        { when: '2026', title: 'Data with AI', text: 'Data analysis with AI (Asimov Academy), with advanced Excel, Power Query and Power BI to organize and analyze KPIs.', done: true },
+        { when: '', title: 'Generative AI fundamentals', text: 'Generative AI Fundamentals and Prompt Engineering (Asimov Academy), Claude Impressionador (Hashtag Treinamentos) and ChatGPT Work and Plus (Udemy).', done: true },
+        { when: '', title: 'Data with AI', text: 'Data analysis with AI and the Data Science & Machine Learning with AI program (Asimov Academy), with advanced Excel, Power Query and Power BI to organize and analyze KPIs.', done: true },
         { when: 'January 2027', title: 'Postgraduate program in Data Science and Machine Learning with AI', text: 'XP Educação. Data models and machine learning to predict and reduce process losses.', done: false },
         { when: 'In progress', title: 'Applied AI lab', text: 'Demonstration projects, with simulated data, of AI applied to processes: automatic production report, root cause analysis support and standard procedure generation.', done: false },
       ],
@@ -513,35 +516,36 @@ window.CONTENT = {
         {
           title: "Lean, Six Sigma and continuous improvement",
           items: [
-            { name: "Six Sigma Green Belt", issuer: "FM2S Educação e Melhoria Contínua", date: "2026" },
-            { name: "Lean Specialist", issuer: "FM2S", date: "2026" },
-            { name: "Continuous Improvement Specialist program", issuer: "LeanPlus", date: "2026" },
-            { name: "VSM (Value Stream Mapping)", issuer: "FM2S", date: "2026" },
+            { name: "Six Sigma Green Belt", issuer: "FM2S Educação e Melhoria Contínua" },
+            { name: "Lean Specialist", issuer: "FM2S" },
+            { name: "Continuous Improvement Specialist program", issuer: "LeanPlus" },
+            { name: "VSM (Value Stream Mapping)", issuer: "FM2S" },
           ],
         },
         {
           title: "Quality, statistics and methods",
           items: [
-            { name: "SPC (Statistical Process Control)", issuer: "FM2S", date: "2026" },
-            { name: "Statistical Analysis in Minitab 18", issuer: "Voitto", date: "2026" },
-            { name: "Time and Methods Engineering", issuer: "IMAM", date: "2026" },
+            { name: "SPC (Statistical Process Control)", issuer: "FM2S" },
+            { name: "Statistical Analysis in Minitab 18", issuer: "Voitto" },
+            { name: "Time and Methods Engineering", issuer: "IMAM" },
           ],
         },
         {
           title: "Data",
           items: [
-            { name: "Advanced Excel and Power Query", issuer: "Superprof, private lessons", date: "2026" },
-            { name: "Advanced Power BI", issuer: "Superprof, private lessons", date: "2026" },
+            { name: "Advanced Excel and Power Query", issuer: "Superprof, private lessons" },
+            { name: "Advanced Power BI", issuer: "Superprof, private lessons" },
           ],
         },
         {
           title: "Artificial intelligence",
           items: [
-            { name: "Generative AI fundamentals", issuer: "Asimov Academy", date: "2026" },
-            { name: "Prompt engineering", issuer: "Asimov Academy", date: "2026" },
-            { name: "Data analysis with AI", issuer: "Asimov Academy", date: "2026" },
-            { name: "ChatGPT Work and ChatGPT Plus training", issuer: "Udemy", date: "2026" },
-            { name: "Claude Impressionador", issuer: "Hashtag Treinamentos", date: "2026" },
+            { name: "Generative AI fundamentals", issuer: "Asimov Academy" },
+            { name: "Prompt engineering", issuer: "Asimov Academy" },
+            { name: "Data analysis with AI", issuer: "Asimov Academy" },
+            { name: "Data Science & Machine Learning with AI program", issuer: "Asimov Academy" },
+            { name: "ChatGPT Work and ChatGPT Plus training", issuer: "Udemy" },
+            { name: "Claude Impressionador", issuer: "Hashtag Treinamentos" },
           ],
         },
       ],
@@ -549,13 +553,13 @@ window.CONTENT = {
         title: "Complementary courses",
         groups: [
           { title: "Processes and planning", items: [
-            { name: "Kanban methodology", issuer: "FM2S", date: "2026" },
-            { name: "BPM, BPMN 2.0 and process modeling with Bizagi", issuer: "Udemy, 3 courses", date: "2026" },
-            { name: "Advanced MS Project", issuer: "Superprof, private lessons", date: "2026" },
+            { name: "Kanban methodology", issuer: "FM2S" },
+            { name: "BPM, BPMN 2.0 and process modeling with Bizagi", issuer: "Udemy, 3 courses" },
+            { name: "Advanced MS Project", issuer: "Superprof, private lessons" },
           ] },
           { title: "Leadership and people management", items: [
-            { name: "Advanced Leadership and Emotional Intelligence course", issuer: "Leadership: a Master Class", date: "2026" },
-            { name: "People Management and Leadership", issuer: "Expert Cursos", date: "2026" },
+            { name: "Advanced Leadership and Emotional Intelligence course", issuer: "Leadership: a Master Class" },
+            { name: "People Management and Leadership", issuer: "Expert Cursos" },
           ] },
           { title: "Offshore safety", items: [
             { name: "T-HUET, helicopter underwater escape training", issuer: "West Group", date: "valid until 06/2031" },

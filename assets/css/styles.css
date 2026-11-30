@@ -480,3 +480,16 @@ svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColo
 .video-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .18); }
 .video-progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .video-frame.is-idle .video-progress { display: none; }
+
+/* Experiência: foto de 2013 antes do vídeo da NOV */
+.start-photo { margin: 36px 0 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0; overflow: hidden; align-items: stretch; }
+.start-photo img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 3; }
+.start-photo figcaption { padding: 30px 32px; display: grid; align-content: center; gap: 8px; }
+.start-year { font: 700 clamp(44px, 5vw, 64px)/1 var(--display); letter-spacing: -.03em; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.start-photo b { font: 700 22px/1.25 var(--display); letter-spacing: -.012em; color: var(--ink); }
+.start-photo p { color: var(--ink-2); font-size: 16px; line-height: 1.6; max-width: 40ch; }
+#experiencia .start-photo + .video-block { margin-top: 24px; }
+@media (max-width: 860px) {
+  .start-photo { grid-template-columns: minmax(0, 1fr); }
+  .start-photo figcaption { padding: 22px 22px 24px; }
+}
