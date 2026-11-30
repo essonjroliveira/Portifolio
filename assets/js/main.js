@@ -41,6 +41,7 @@
     menu: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
     close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>',
     expand: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>',
+    back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>',
     mail: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 7 8 6 8-6"/></svg>',
     pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></svg>',
@@ -171,16 +172,18 @@
         '<span class="project-cat">' + esc(p.category) + '</span>' +
         '<h3>' + esc(p.title) + '</h3>' +
         '<div class="question"><small>' + esc(P.context) + '</small>' + esc(p.context) + '</div>' +
-        '<p class="desc"><b>' + esc(P.result) + ':</b> ' + esc(p.result) + '</p>' +
+        (p.summary ? '<p class="desc">' + esc(p.summary) + '</p>' : '<p class="desc"><b>' + esc(P.result) + ':</b> ' + esc(p.result) + '</p>') +
+        (p.badge ? '<button type="button" class="award-badge" data-letter aria-haspopup="dialog">' + AWARD + '<span>' + esc(p.badge) + '</span>' + I.expand + '</button>' : '') +
         (p.ai ? aiBox(P.ai, p.ai) : '') +
         '<ul class="chips">' + p.tags.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') + '</ul>' +
-        '<div class="project-foot"><button type="button" class="btn small" data-details="' + p.id + '" aria-haspopup="dialog">' + esc(P.details) + '</button></div>' +
+        '<div class="project-foot"><button type="button" class="btn small' + (p.case ? ' primary' : '') + '" data-details="' + p.id + '" aria-haspopup="dialog">' + esc(p.case ? p.case.button : P.details) + '</button></div>' +
       '</div></article>';
   }
 
   // quadro "Com IA, hoje eu faria": proposta de aplicação, não um resultado obtido
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 11l5.6-2Z"/><path d="M18.5 3v3M17 4.5h3"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var AWARD = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.8 6.7 4.8-2.4 4.8 2.4-1.8-6.7"/></svg>';
   function aiBox(label, text) {
     return '<div class="ai-box"><small>' + SPARK + esc(label) + '</small><p>' + esc(text) + '</p></div>';
   }
@@ -263,11 +266,54 @@
       '<div class="projects">' + projectsGrid(c) + '</div>' +
       (hidden > 0 ? '<div class="more-projects"><button type="button" class="btn more-projects-btn" aria-expanded="' + state.allProjects + '">' +
         '<span>' + esc(state.allProjects ? P.less : P.more + ' (' + hidden + ')') + '</span>' + I.chevron + '</button></div>' : '') +
-      recognition(P.recognition) +
       videoBlock(P.video, 'armadura-tracao', 1280, 718, P.video.title) +
     '</div>' +
     '<dialog class="card modal" id="project-modal" aria-labelledby="modal-title"></dialog>' +
     '</section>';
+  }
+
+  // antes e depois: as mesmas oito trocas, em oito paradas ou em duas
+  function compareFlow(k) {
+    function track(groups) {
+      return '<div class="cmp-track">' + groups.map(function (n) {
+        var coils = ''; for (var i = 0; i < n; i++) coils += '<i class="coil"></i>';
+        return '<span class="cmp-stop">' + coils + '</span>';
+      }).join('') + '</div>';
+    }
+    function row(r, groups, cls) {
+      return '<div class="cmp-row ' + cls + '">' +
+        '<div class="cmp-head"><b>' + esc(r.label) + '</b><span>' + esc(r.note) + '</span><em>' + esc(r.time) + '</em></div>' +
+        track(groups) + '<div class="cmp-bar" aria-hidden="true"><i></i></div></div>';
+    }
+    return '<figure class="case-compare"><h4>' + esc(k.title) + '</h4>' +
+      row(k.before, [1, 1, 1, 1, 1, 1, 1, 1], 'before') + row(k.after, [4, 4], 'after') +
+      '<p class="cmp-legend"><span><i class="cmp-stop mini"></i>' + esc(k.legendStop) + '</span><span><i class="coil"></i>' + esc(k.legendCoil) + '</span></p>' +
+      '<figcaption>' + esc(k.caption) + '</figcaption></figure>';
+  }
+
+  function caseContent(c, p) {
+    var P = c.projects, k = p.case;
+    var thumb = '<picture><source type="image/webp" srcset="assets/img/carta-reconhecimento-2021-thumb.webp">' +
+      '<img src="assets/img/carta-reconhecimento-2021-thumb.jpg" width="420" height="524" alt="' + esc(P.recognition.alt) + '" loading="lazy" decoding="async"></picture>';
+    return '<button type="button" class="modal-close" aria-label="' + esc(P.close) + '">' + I.close + '</button>' +
+      '<span class="project-cat">' + esc(p.category) + '</span>' +
+      '<h3 id="modal-title">' + esc(p.title) + '</h3>' +
+      '<div class="modal-figure">' + figure(p.figure, true) + '</div>' +
+      '<div class="case-contrib"><small>' + esc(k.contributionTitle) + '</small><p>' + esc(k.contribution) + '</p></div>' +
+      compareFlow(k.compare) +
+      '<h4 class="case-steps-title">' + esc(k.stepsTitle) + '</h4>' +
+      '<ol class="case-steps">' + k.steps.map(function (st) {
+        var mark = st.mark === 'ok' ? CHECK : st.mark === 'award' ? AWARD : esc(st.mark);
+        return '<li class="case-step' + (st.mark.length > 1 ? ' is-' + st.mark : '') + '"' + (st.letter ? ' id="case-recognition"' : '') + '>' +
+          '<span class="case-mark" aria-hidden="true">' + mark + '</span>' +
+          '<div><h5>' + esc(st.title) + '</h5>' + st.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+          (st.letter ? '<div class="case-letter"><button type="button" class="recog-thumb" data-case-letter aria-label="' + esc(P.recognition.view) + '">' + thumb + '</button>' +
+            '<div><b>' + esc(P.recognition.title) + '</b><span>' + esc(P.recognition.date) + '</span>' +
+            '<button type="button" class="btn small" data-case-letter>' + I.expand + esc(P.recognition.view) + '</button></div></div>' : '') +
+          '</div></li>';
+      }).join('') + '</ol>' +
+      (p.ai ? aiBox(P.ai, p.ai) : '') +
+      '<ul class="chips">' + p.tags.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') + '</ul>';
   }
 
   function modalContent(c, p) {
@@ -488,9 +534,25 @@
     app.querySelectorAll('[data-details]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = c.projects.items.filter(function (x) { return x.id === b.dataset.details; })[0];
-        modal.innerHTML = modalContent(c, p);
-        modal.classList.remove('letter');
-        modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
+        function showCase(toLetterStep) {
+          modal.innerHTML = p.case ? caseContent(c, p) : modalContent(c, p);
+          modal.classList.remove('letter'); modal.classList.toggle('case', !!p.case);
+          modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
+          modal.querySelectorAll('[data-case-letter]').forEach(function (l) {
+            l.addEventListener('click', function () {
+              modal.innerHTML = '<button type="button" class="btn small case-back" data-case-back>' + I.back + esc(p.case.back) + '</button>' + letterModal(c);
+              modal.classList.add('letter'); modal.classList.remove('case'); modal.scrollTop = 0;
+              modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
+              modal.querySelector('[data-case-back]').addEventListener('click', function () { showCase(true); });
+              modal.querySelector('[data-case-back]').focus();
+            });
+          });
+          if (toLetterStep) {
+            var st = modal.querySelector('#case-recognition');
+            if (st) { st.scrollIntoView({ block: 'center' }); var f = st.querySelector('button.btn'); if (f) f.focus(); }
+          } else { modal.scrollTop = 0; }
+        }
+        showCase(false);
         if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
         document.body.classList.add('modal-open');
         modal.querySelectorAll('.count').forEach(countUp);
@@ -500,7 +562,7 @@
     app.querySelectorAll('[data-letter]').forEach(function (b) {
       b.addEventListener('click', function () {
         modal.innerHTML = letterModal(c);
-        modal.classList.add('letter');
+        modal.classList.add('letter'); modal.classList.remove('case');
         modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
         if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
         document.body.classList.add('modal-open');

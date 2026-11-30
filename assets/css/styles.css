@@ -493,3 +493,74 @@ svg { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColo
   .start-photo { grid-template-columns: minmax(0, 1fr); }
   .start-photo figcaption { padding: 22px 22px 24px; }
 }
+
+/* =========================================================
+   Projeto da troca de bobinas: selo de reconhecimento no cartão
+   e estudo de caso completo (DMAIC e SMED) no modal
+   ========================================================= */
+.award-badge { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 10px; border-radius: 999px;
+  border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--ink);
+  font: 600 13.5px/1.3 var(--sans); cursor: zoom-in; text-align: left; transition: background .2s; }
+.award-badge:hover { background: color-mix(in srgb, var(--accent) 22%, transparent); }
+.award-badge svg { width: 17px; height: 17px; flex: none; color: var(--accent-text); }
+.award-badge svg:last-child { width: 14px; height: 14px; color: var(--ink-2); }
+.award-badge:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.modal.case { width: min(860px, calc(100% - 32px)); }
+.case-contrib { border-left: 3px solid var(--accent); background: var(--surface-2); border-radius: 0 12px 12px 0; padding: 14px 18px; }
+.case-contrib small { display: block; font-size: 12.5px; font-weight: 700; color: var(--accent-text); margin-bottom: 4px; }
+.modal .case-contrib p { color: var(--ink); font-size: 15.5px; line-height: 1.6; }
+
+/* antes e depois */
+.case-compare { margin: 22px 0 0; padding: 18px 20px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+.case-compare h4 { margin: 0 0 14px; font-size: 15px; }
+.cmp-row + .cmp-row { margin-top: 16px; }
+.cmp-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-bottom: 8px; }
+.cmp-head b { color: var(--ink); font-size: 14.5px; }
+.cmp-head span { color: var(--ink-2); font-size: 14px; }
+.cmp-head em { margin-left: auto; font: 700 18px/1 var(--display); font-style: normal; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cmp-row.after .cmp-head em { color: var(--accent-text); }
+.cmp-track { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 2px 0; }
+.cmp-track::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--line); }
+.cmp-stop { position: relative; display: inline-flex; gap: 4px; padding: 5px; border: 1.5px solid var(--accent); border-radius: 8px; background: var(--surface); }
+.coil { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--ink-2); background: var(--surface-2); flex: none; }
+.cmp-bar { height: 6px; margin-top: 10px; border-radius: 6px; background: var(--surface-2); overflow: hidden; }
+.cmp-bar i { display: block; height: 100%; border-radius: 6px; background: var(--muted); }
+.cmp-row.before .cmp-bar i { width: 100%; }
+.cmp-row.after .cmp-bar i { width: 50%; background: var(--accent); }
+.cmp-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 14px 0 0; font-size: 13px; color: var(--ink-2); }
+.cmp-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.cmp-stop.mini { width: 18px; height: 14px; padding: 0; border-radius: 4px; }
+.cmp-legend .coil { width: 12px; height: 12px; border-width: 2.5px; }
+.case-compare figcaption { margin-top: 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* passo a passo DMAIC */
+.modal h4.case-steps-title { margin: 26px 0 12px; font-size: 16px; color: var(--ink); }
+.case-steps { list-style: none; margin: 0; padding: 0; position: relative; }
+.case-steps::before { content: ""; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 2px; background: var(--line); }
+.case-step { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 14px; padding-bottom: 18px; }
+.case-step:last-child { padding-bottom: 0; }
+.case-mark { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--navy-2); color: var(--accent); font: 700 15px/1 var(--display); border: 2px solid var(--surface); }
+.case-mark svg { width: 18px; height: 18px; }
+.case-step.is-ok .case-mark, .case-step.is-award .case-mark { background: var(--accent); color: #141311; }
+.case-step h5 { margin: 6px 0 6px; font: 700 16px/1.3 var(--display); letter-spacing: -.01em; color: var(--ink); }
+.modal .case-step p { font-size: 15px; line-height: 1.62; margin-bottom: 8px; }
+.case-step.is-ok h5 { color: var(--accent-text); }
+.case-letter { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; align-items: center; margin-top: 6px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
+.case-letter .recog-thumb { transform: rotate(-1.5deg); }
+.case-letter b { display: block; color: var(--ink); font-size: 15px; }
+.case-letter span { display: block; color: var(--ink-2); font-size: 13.5px; margin: 2px 0 10px; }
+.case-letter .btn svg { width: 16px; height: 16px; }
+.case-back { margin: 0 0 14px; }
+.case-back svg { width: 16px; height: 16px; }
+
+@media (max-width: 520px) {
+  .case-compare { padding: 14px 12px 12px; }
+  .cmp-stop { gap: 3px; padding: 4px; border-radius: 7px; }
+  .coil { width: 11px; height: 11px; border-width: 2.5px; }
+  .case-step { grid-template-columns: 30px minmax(0, 1fr); gap: 12px; }
+  .case-mark { width: 30px; height: 30px; font-size: 13px; }
+  .case-steps::before { left: 14px; }
+  .case-letter { grid-template-columns: 84px minmax(0, 1fr); gap: 12px; }
+}

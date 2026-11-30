@@ -60,7 +60,7 @@ window.CONTENT = {
         { title: 'Leitura do processo a partir da operação', text: 'Identifico perdas, gargalos e desvios de padrão onde eles acontecem e discuto as soluções com quem executa o trabalho.' },
         { title: 'Melhoria com método e resultado medido', text: 'Aplico SMED, Trabalho Padronizado, análise de causa raiz e PDCA a problemas de setup, tempo de ciclo e desperdício de material.' },
         { title: 'Liderança de equipes de produção', text: 'Conduzo turnos, defino metas, delego conforme a senioridade de cada pessoa e treino operadores nos procedimentos da linha.' },
-        { title: 'Ligação entre operação e engenharia', text: 'Atuei com a Engenharia em programa de Lean Manufacturing e tive um projeto de redução de setup replicado na Dinamarca.' },
+        { title: 'Ligação entre operação e engenharia', text: 'Atuei com a Engenharia em programa de Lean Manufacturing e revisei com o engenheiro sênior e o técnico de Processos o método que reduziu pela metade o tempo das trocas de bobinas.' },
       ],
     },
     skills: {
@@ -102,20 +102,51 @@ window.CONTENT = {
       },
       video: {
         title: 'Setor de Armadura de Tração',
-        caption: 'Setor de Armadura de Tração da NOV Flexibles, onde atuei como Operador Líder conduzindo equipes e projetos de melhoria contínua, como a redução do tempo de setup nas trocas de bobinas.',
+        caption: 'Setor de Armadura de Tração da NOV Flexibles, onde atuei como Operador Líder conduzindo equipes e projetos de melhoria contínua, como o agrupamento das trocas de bobinas, que reduziu o tempo da operação pela metade.',
         label: 'Reproduzir vídeo do setor de Armadura de Tração',
       },
       items: [
         {
           id: 'setup',
-          category: 'Como Operador Líder · SMED',
-          figure: { prefix: '−', to: 50, suffix: '%', label: 'tempo de setup' },
-          title: 'Redução de setup nas trocas múltiplas de bobinas',
-          context: 'Trocas múltiplas de bobinas na linha de fabricação de tubos flexíveis.',
-          action: 'Idealização e aplicação de uma metodologia própria de cálculo, baseada em SMED.',
-          result: 'Tempo de setup 50% menor e eficiência da linha quadruplicada. Projeto reconhecido pela Diretoria e replicado na planta da Dinamarca.',
-          tags: ['SMED', 'Setup', 'Eficiência de linha'],
-          ai: 'Usar IA para classificar as atividades da cronoanálise em internas e externas, comparar as trocas entre turnos e gerar automaticamente o checklist padrão da troca.',
+          category: 'Como Operador Líder · DMAIC e SMED',
+          figure: { before: '72 →', from: 72, to: 36, suffix: ' h', label: 'na operação de troca de bobinas: cerca de 50% menos tempo' },
+          title: '50% menos tempo na troca de bobinas em risers flexíveis',
+          context: 'Em risers longos, cada troca de bobina parava a linha para a substituição, a solda do fio e a inspeção, com uma troca por parada.',
+          summary: 'Identifiquei que era possível agrupar até quatro trocas em uma única parada e desenvolvi os cálculos e a planilha que orientaram a equipe. Na primeira aplicação, a operação caiu de cerca de 72 para 36 horas.',
+          badge: 'Reconhecido com carta da liderança da fábrica',
+          tags: ['DMAIC', 'SMED', 'Cronoanálise', 'Planilha de Excel'],
+          ai: 'Usar IA para transformar a especificação do cliente e os comprimentos das bobinas no plano de carregamento, conferir se cada solda cai em uma posição permitida e comparar as cronoanálises de cada aplicação.',
+          case: {
+            button: 'Ver o projeto completo',
+            contributionTitle: 'Minha contribuição',
+            contribution: 'Na NOV, identifiquei a possibilidade de agrupar até quatro trocas de bobinas em uma única parada. Desenvolvi os cálculos e a planilha que orientaram a equipe na aplicação do novo método. Fiz a cronoanálise antes da mudança, quando a operação levava cerca de 72 horas, e medi 36 horas na primeira aplicação.',
+            compare: {
+              title: 'O que mudou na linha',
+              before: { label: 'Antes', note: 'uma troca por parada', time: '≈ 72 h' },
+              after: { label: 'Depois', note: 'até quatro trocas por parada', time: '36 h' },
+              legendStop: 'parada da linha', legendCoil: 'troca de bobina',
+              caption: 'Exemplo ilustrativo com oito trocas. Cada parada inclui a troca, a solda do fio e a inspeção por partículas magnéticas; com as trocas agrupadas, a linha para menos vezes.',
+            },
+            stepsTitle: 'Como conduzi o projeto, com DMAIC e SMED',
+            steps: [
+              { mark: 'D', title: 'Definir: o desafio na linha de produção', text: [
+                'Na fabricação de risers flexíveis de grande comprimento, o fio de uma bobina podia acabar antes de o tubo estar concluído. A cada troca, a equipe parava a linha, substituía a bobina e unia por solda o fio da bobina que estava terminando ao da nova. A solda era inspecionada por partículas magnéticas antes de retomar a operação.',
+                'No método anterior, era feita uma troca por parada. Após a inspeção, os operadores voltavam aos seus postos, a linha avançava cerca de 10 metros e parava de novo para a próxima troca. Em projetos com 50 a 60 bobinas por gaiola, essa sequência se repetia e prolongava a operação.'] },
+              { mark: 'M', title: 'Medir: cronoanálise do método anterior', text: [
+                'Antes de propor a mudança, fiz a cronoanálise do método anterior: a operação levava cerca de 72 horas. Esse tempo passou a ser a referência para avaliar o novo método.'] },
+              { mark: 'A', title: 'Analisar: procedimento interno e especificação do cliente', text: [
+                'Comparei o procedimento interno de fabricação com a especificação do cliente. Ao analisar os critérios de distribuição das soldas, identifiquei que era possível agrupar até quatro trocas na mesma parada, desde que as soldas fossem distribuídas nas posições previstas.'] },
+              { mark: 'I', title: 'Melhorar: cálculos, planilha e SMED', text: [
+                'Para viabilizar o agrupamento, calculei quanto fio deveria ser preparado em cada bobina e onde cada uma deveria ser instalada. As duas decisões precisavam ser tomadas em conjunto, para que as trocas ocorressem no mesmo intervalo e respeitassem os critérios da especificação.',
+                'Transformei os cálculos em uma planilha de Excel para orientar o rebobinamento e o carregamento da máquina, com a identificação de cada bobina, o comprimento de fio previsto e o berço, ou seja, a posição de instalação.',
+                'Apliquei o SMED ao planejar com antecedência a preparação e a identificação das bobinas e ao agrupar trocas que antes exigiam paradas separadas. Revisei os cálculos e o plano com o engenheiro sênior e o técnico de Processos, e a equipe aplicou a proposta na produção seguinte.'] },
+              { mark: 'ok', title: 'Resultado: de cerca de 72 para 36 horas', text: [
+                'Cronometrei a primeira aplicação do novo método: 36 horas, contra cerca de 72 horas na cronoanálise inicial. Uma redução de aproximadamente 50% no tempo total da operação de troca de bobinas.'] },
+              { mark: 'award', title: 'Reconhecimento', text: [
+                'O engenheiro sênior apresentou o projeto e o resultado à gerência de Produção. Algumas semanas depois, a liderança da fábrica me chamou para reconhecer minha contribuição, e recebi uma carta de reconhecimento pelo trabalho.'], letter: true },
+            ],
+            back: 'Voltar ao projeto',
+          },
         },
         {
           id: 'ciclo',
@@ -167,7 +198,7 @@ window.CONTENT = {
           period: "out. 2017 a dez. 2024 · 7 anos e 3 meses",
           bullets: [
             {"b": "Liderança de equipes", "t": "Gestão direta de equipes na linha de fabricação de tubos flexíveis, garantindo metas diárias de produção, segurança (HSE), qualidade e BPF."},
-            {"b": "Inovação e Redução de Setup", "t": "Idealizou e aplicou metodologia própria baseada em SMED para cálculo de trocas múltiplas de bobinas, resultando em 50% de redução no tempo de setup e quadruplicando a eficiência da linha. O projeto foi reconhecido pela Diretoria e replicado na planta industrial da Dinamarca."},
+            {"b": "Redução de 50% no tempo de troca de bobinas", "t": "Identificou que era possível agrupar até quatro trocas de bobinas em uma única parada na fabricação de risers flexíveis e desenvolveu os cálculos e a planilha de carregamento que orientaram a equipe. Na primeira aplicação, a operação caiu de cerca de 72 para 36 horas, uma redução de aproximadamente 50%. Reconhecido com carta da liderança da fábrica."},
             {"b": "Experiência Internacional (Dinamarca – 2024)", "t": "Atuação direta por 3 meses na unidade fabril da NOV na Dinamarca, colaborando no mapeamento do fluxo de valor, na padronização de processos e na implantação de gestão visual Lean no ambiente fabril."},
             {"b": "Eliminação de Gargalos & Lean", "t": "Participação no programa de Lean Manufacturing em parceria com a Engenharia no setor de maior gargalo da fábrica, implementando Trabalho Padronizado em 7 meses e reduzindo em 30% o tempo de ciclo das operações."},
             {"b": "Redução de Desperdício de Matéria-Prima", "t": "Desenvolveu e validou projeto de redução de sobra de fio de 80 m para 40 m por bobina em projetos-piloto (cerca de 120 bobinas por projeto), gerando expressiva economia de insumos."},
@@ -344,7 +375,7 @@ window.CONTENT = {
         { title: 'Reading the process from the operation', text: 'I identify losses, bottlenecks and deviations from standard where they happen, and discuss solutions with the people who do the work.' },
         { title: 'Improvement with method and measured results', text: 'I apply SMED, Standardized Work, root cause analysis and PDCA to setup, cycle time and material waste problems.' },
         { title: 'Leading production teams', text: "I run shifts, set targets, delegate according to each person's seniority and train operators in the line's procedures." },
-        { title: 'Bridging operations and engineering', text: 'I worked with Engineering on a Lean Manufacturing program, and one of my setup reduction projects was replicated in Denmark.' },
+        { title: 'Bridging operations and engineering', text: 'I worked with Engineering on a Lean Manufacturing program and reviewed with the senior engineer and the Process technician the method that cut coil changeover time in half.' },
       ],
     },
     skills: {
@@ -386,20 +417,51 @@ window.CONTENT = {
       },
       video: {
         title: 'Tensile Armor area',
-        caption: 'The Tensile Armor area at NOV Flexibles, where I worked as Lead Operator, leading teams and continuous improvement projects such as reducing setup time in coil changeovers.',
+        caption: 'The Tensile Armor area at NOV Flexibles, where I worked as Lead Operator, leading teams and continuous improvement projects such as grouping coil changeovers, which cut the operation time in half.',
         label: 'Play video of the Tensile Armor area',
       },
       items: [
         {
           id: 'setup',
-          category: 'As Lead Operator · SMED',
-          figure: { prefix: '−', to: 50, suffix: '%', label: 'setup time' },
-          title: 'Setup reduction in multiple coil changeovers',
-          context: 'Multiple coil changeovers on the flexible pipe production line.',
-          action: 'Designed and applied my own calculation method, based on SMED.',
-          result: 'Setup time cut by 50% and line efficiency quadrupled. The project was recognized by the Board and replicated at the Denmark plant.',
-          tags: ['SMED', 'Setup', 'Line efficiency'],
-          ai: 'Use AI to classify time-study activities as internal or external, compare changeovers across shifts and automatically generate the standard changeover checklist.',
+          category: 'As Lead Operator · DMAIC and SMED',
+          figure: { before: '72 →', from: 72, to: 36, suffix: ' h', label: 'in the coil changeover operation: about 50% less time' },
+          title: '50% less time in coil changeovers for flexible risers',
+          context: 'In long risers, every coil changeover stopped the line for the replacement, the wire weld and the inspection, one changeover per stop.',
+          summary: 'I identified that up to four changeovers could be grouped into a single stop and developed the calculations and the spreadsheet that guided the team. In the first application, the operation dropped from about 72 to 36 hours.',
+          badge: 'Recognized with a letter from plant leadership',
+          tags: ['DMAIC', 'SMED', 'Time study', 'Excel spreadsheet'],
+          ai: "Use AI to turn the client's specification and the coil lengths into the loading plan, check that every weld falls in an allowed position and compare the time studies of each application.",
+          case: {
+            button: 'See the full project',
+            contributionTitle: 'My contribution',
+            contribution: 'At NOV, I identified the opportunity to group up to four coil changeovers into a single stop. I developed the calculations and the spreadsheet that guided the team in applying the new method. I ran the time study before the change, when the operation took about 72 hours, and measured 36 hours in the first application.',
+            compare: {
+              title: 'What changed on the line',
+              before: { label: 'Before', note: 'one changeover per stop', time: '≈ 72 h' },
+              after: { label: 'After', note: 'up to four changeovers per stop', time: '36 h' },
+              legendStop: 'line stop', legendCoil: 'coil changeover',
+              caption: 'Illustrative example with eight changeovers. Each stop includes the changeover, the wire weld and the magnetic particle inspection; with grouped changeovers, the line stops fewer times.',
+            },
+            stepsTitle: 'How I ran the project, with DMAIC and SMED',
+            steps: [
+              { mark: 'D', title: 'Define: the challenge on the production line', text: [
+                "When manufacturing long flexible risers, the wire on a coil could run out before the pipe was finished. At each changeover, the team stopped the line, replaced the coil and welded the wire of the coil that was running out to the new one. The weld was inspected by magnetic particle testing before the operation resumed.",
+                'In the previous method, one changeover was done per stop. After the inspection, the operators went back to their stations, the line advanced about 10 meters and stopped again for the next changeover. In projects with 50 to 60 coils per cage, this sequence kept repeating and stretched the operation.'] },
+              { mark: 'M', title: 'Measure: time study of the previous method', text: [
+                'Before proposing the change, I ran a time study of the previous method: the operation took about 72 hours. That time became the baseline for evaluating the new method.'] },
+              { mark: 'A', title: "Analyze: internal procedure and client specification", text: [
+                "I compared the internal manufacturing procedure with the client's specification. Analyzing the weld distribution criteria, I identified that up to four changeovers could be grouped into the same stop, as long as the welds were placed in the specified positions."] },
+              { mark: 'I', title: 'Improve: calculations, spreadsheet and SMED', text: [
+                'To make the grouping possible, I calculated how much wire to prepare on each coil and where each coil should be installed. Both decisions had to be made together, so the changeovers could happen in the same interval and meet the specification criteria.',
+                'I turned the calculations into an Excel spreadsheet to guide coil rewinding and machine loading, with each coil ID, the planned wire length and the cradle, that is, the installation position.',
+                'I applied SMED by planning coil preparation and identification in advance and by grouping changeovers that used to require separate stops. I reviewed the calculations and the plan with the senior engineer and the Process technician, and the team applied the proposal in the next production run.'] },
+              { mark: 'ok', title: 'Result: from about 72 to 36 hours', text: [
+                'I timed the first application of the new method: 36 hours, compared with about 72 hours in the initial time study. A reduction of roughly 50% in the total coil changeover time.'] },
+              { mark: 'award', title: 'Recognition', text: [
+                'The senior engineer presented the project and its result to Production management. A few weeks later, plant leadership called me in to recognize my contribution, and I received a recognition letter for the work.'], letter: true },
+            ],
+            back: 'Back to the project',
+          },
         },
         {
           id: 'ciclo',
@@ -451,7 +513,7 @@ window.CONTENT = {
           period: "Oct 2017 – Dec 2024 · 7 years 3 months",
           bullets: [
             {"b": "Team leadership", "t": "Direct management of teams on the flexible pipe production line, ensuring daily production, safety (HSE), quality and GMP targets."},
-            {"b": "Innovation and setup reduction", "t": "Designed and applied a proprietary SMED-based method for calculating multiple coil changeovers, cutting setup time by 50% and quadrupling line efficiency. The project was recognized by the Board and replicated at the plant in Denmark."},
+            {"b": "50% reduction in coil changeover time", "t": "Identified that up to four coil changeovers could be grouped into a single stop in flexible riser production, and developed the calculations and the loading spreadsheet that guided the team. In the first application, the operation dropped from about 72 to 36 hours, a reduction of roughly 50%. Recognized with a letter from plant leadership."},
             {"b": "International experience (Denmark – 2024)", "t": "Three months of hands-on work at NOV's manufacturing plant in Denmark, collaborating on value stream mapping, process standardization and the rollout of Lean visual management on the shop floor."},
             {"b": "Bottleneck elimination & Lean", "t": "Took part in the Lean Manufacturing program with Engineering in the plant's main bottleneck area, implementing Standardized Work in 7 months and cutting operations cycle time by 30%."},
             {"b": "Raw material waste reduction", "t": "Developed and validated a project that cut leftover wire from 80 m to 40 m per coil in pilot runs (about 120 coils per run), generating significant material savings."},
