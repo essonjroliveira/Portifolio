@@ -173,7 +173,10 @@
         '<h3>' + esc(p.title) + '</h3>' +
         '<div class="question"><small>' + esc(P.context) + '</small>' + esc(p.context) + '</div>' +
         (p.summary ? '<p class="desc">' + esc(p.summary) + '</p>' : '<p class="desc"><b>' + esc(P.result) + ':</b> ' + esc(p.result) + '</p>') +
-        (p.badge ? '<button type="button" class="award-badge" data-letter aria-haspopup="dialog">' + AWARD + '<span>' + esc(p.badge) + '</span>' + I.expand + '</button>' : '') +
+        (p.badge || p.proof ? '<div class="proofs">' +
+          (p.badge ? '<button type="button" class="award-badge" data-letter aria-haspopup="dialog">' + AWARD + '<span>' + esc(p.badge) + '</span>' + I.expand + '</button>' : '') +
+          (p.proof ? '<span class="proof-pill">' + GLOBE + '<span>' + esc(p.proof) + '</span></span>' : '') +
+        '</div>' : '') +
         (p.ai ? aiBox(P.ai, p.ai) : '') +
         '<ul class="chips">' + p.tags.map(function (t) { return '<li class="chip">' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '<div class="project-foot"><button type="button" class="btn small' + (p.case ? ' primary' : '') + '" data-details="' + p.id + '" aria-haspopup="dialog">' + esc(p.case ? p.case.button : P.details) + '</button></div>' +
@@ -184,6 +187,7 @@
   var SPARK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.9 9l5.6 1.9-5.6 1.9L12 18.5l-1.9-5.7L4.5 11l5.6-2Z"/><path d="M18.5 3v3M17 4.5h3"/></svg>';
   var CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
   var AWARD = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="m9 13.8-1.8 6.7 4.8-2.4 4.8 2.4-1.8-6.7"/></svg>';
+  var GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c3 2.7 3 14.3 0 17M12 3.5c-3 2.7-3 14.3 0 17"/></svg>';
   function aiBox(label, text) {
     return '<div class="ai-box"><small>' + SPARK + esc(label) + '</small><p>' + esc(text) + '</p></div>';
   }
@@ -291,6 +295,39 @@
       '<figcaption>' + esc(k.caption) + '</figcaption></figure>';
   }
 
+  // telas da planilha: miniatura (recorte de foco) e arquivo completo para ampliar
+  var SHEETS = [
+    { img: 'planilha-plano', w: 1562, h: 878, full: 'planilha-plano', fw: 1562, fh: 878 },
+    { img: 'planilha-3-sets-foco', w: 1376, h: 494, full: 'planilha-3-sets', fw: 2000, fh: 784 },
+    { img: 'planilha-alerta-foco', w: 952, h: 296, full: 'planilha-alerta', fw: 1510, fh: 1083 },
+  ];
+  function pic(name, w, h, alt, cls) {
+    return '<picture><source type="image/webp" srcset="assets/img/' + name + '.webp">' +
+      '<img' + (cls ? ' class="' + cls + '"' : '') + ' src="assets/img/' + name + '.jpg" width="' + w + '" height="' + h + '" alt="' + esc(alt) + '" decoding="async"></picture>';
+  }
+  function sheetLegend(x) {
+    return x.legend ? '<ol class="sheet-legend">' + x.legend.map(function (l, j) {
+      return '<li><i aria-hidden="true">' + (j + 1) + '</i>' + esc(l) + '</li>';
+    }).join('') + '</ol>' : '';
+  }
+  function sheetGallery(k) {
+    return '<div class="sheet-gallery">' + k.items.map(function (x, i) {
+      var sh = SHEETS[i];
+      return '<figure class="sheet-fig">' +
+        '<div class="sheet-shot" data-sheet="' + i + '">' + pic(sh.img, sh.w, sh.h, x.alt) + '</div>' +
+        '<figcaption><div class="sheet-head"><b>' + esc(x.title) + '</b>' +
+          '<button type="button" class="btn small sheet-zoom" data-sheet="' + i + '" aria-label="' + esc(k.zoom + ': ' + x.title) + '">' + I.expand + esc(k.zoom) + '</button></div>' +
+          sheetLegend(x) + '<p>' + esc(x.text) + '</p></figcaption></figure>';
+    }).join('') + '<p class="sheet-note">' + esc(k.note) + '</p></div>';
+  }
+  function sheetModal(c, k, i) {
+    var sh = SHEETS[i], x = k.items[i];
+    return '<button type="button" class="modal-close" aria-label="' + esc(c.projects.close) + '">' + I.close + '</button>' +
+      '<h3 id="modal-title">' + esc(x.title) + '</h3><p class="modal-date">' + esc(x.text) + '</p>' + sheetLegend(x) +
+      '<div class="sheet-scroll" tabindex="0">' + pic(sh.full, sh.fw, sh.fh, x.alt, 'sheet-full') + '</div>' +
+      '<p class="sheet-hint">' + esc(k.hint) + '</p>';
+  }
+
   function caseContent(c, p) {
     var P = c.projects, k = p.case;
     var thumb = '<picture><source type="image/webp" srcset="assets/img/carta-reconhecimento-2021-thumb.webp">' +
@@ -306,7 +343,7 @@
         var mark = st.mark === 'ok' ? CHECK : st.mark === 'award' ? AWARD : esc(st.mark);
         return '<li class="case-step' + (st.mark.length > 1 ? ' is-' + st.mark : '') + '"' + (st.letter ? ' id="case-recognition"' : '') + '>' +
           '<span class="case-mark" aria-hidden="true">' + mark + '</span>' +
-          '<div><h5>' + esc(st.title) + '</h5>' + st.text.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') +
+          '<div><h5>' + esc(st.title) + '</h5>' + st.text.map(function (t) { return typeof t === 'string' ? '<p>' + esc(t) + '</p>' : sheetGallery(k.sheets); }).join('') +
           (st.letter ? '<div class="case-letter"><button type="button" class="recog-thumb" data-case-letter aria-label="' + esc(P.recognition.view) + '">' + thumb + '</button>' +
             '<div><b>' + esc(P.recognition.title) + '</b><span>' + esc(P.recognition.date) + '</span>' +
             '<button type="button" class="btn small" data-case-letter>' + I.expand + esc(P.recognition.view) + '</button></div></div>' : '') +
@@ -534,23 +571,27 @@
     app.querySelectorAll('[data-details]').forEach(function (b) {
       b.addEventListener('click', function () {
         var p = c.projects.items.filter(function (x) { return x.id === b.dataset.details; })[0];
-        function showCase(toLetterStep) {
+        function showCase(focusSel) {
           modal.innerHTML = p.case ? caseContent(c, p) : modalContent(c, p);
-          modal.classList.remove('letter'); modal.classList.toggle('case', !!p.case);
+          modal.classList.remove('letter', 'sheet'); modal.classList.toggle('case', !!p.case);
           modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
+          function sub(html, cls, backSel) {
+            modal.innerHTML = '<button type="button" class="btn small case-back" data-case-back>' + I.back + esc(p.case.back) + '</button>' + html;
+            modal.classList.remove('case', 'letter', 'sheet'); modal.classList.add(cls); modal.scrollTop = 0;
+            modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
+            var back = modal.querySelector('[data-case-back]');
+            back.addEventListener('click', function () { showCase(backSel); });
+            back.focus();
+          }
           modal.querySelectorAll('[data-case-letter]').forEach(function (l) {
-            l.addEventListener('click', function () {
-              modal.innerHTML = '<button type="button" class="btn small case-back" data-case-back>' + I.back + esc(p.case.back) + '</button>' + letterModal(c);
-              modal.classList.add('letter'); modal.classList.remove('case'); modal.scrollTop = 0;
-              modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
-              modal.querySelector('[data-case-back]').addEventListener('click', function () { showCase(true); });
-              modal.querySelector('[data-case-back]').focus();
-            });
+            l.addEventListener('click', function () { sub(letterModal(c), 'letter', '#case-recognition button.btn'); });
           });
-          if (toLetterStep) {
-            var st = modal.querySelector('#case-recognition');
-            if (st) { st.scrollIntoView({ block: 'center' }); var f = st.querySelector('button.btn'); if (f) f.focus(); }
-          } else { modal.scrollTop = 0; }
+          modal.querySelectorAll('[data-sheet]').forEach(function (l) {
+            l.addEventListener('click', function () { sub(sheetModal(c, p.case.sheets, +l.dataset.sheet), 'sheet', 'button[data-sheet="' + l.dataset.sheet + '"]'); });
+          });
+          var f = focusSel && modal.querySelector(focusSel);
+          if (f) { f.scrollIntoView({ block: 'center' }); f.focus({ preventScroll: true }); }
+          else modal.scrollTop = 0;
         }
         showCase(false);
         if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
@@ -562,7 +603,7 @@
     app.querySelectorAll('[data-letter]').forEach(function (b) {
       b.addEventListener('click', function () {
         modal.innerHTML = letterModal(c);
-        modal.classList.add('letter'); modal.classList.remove('case');
+        modal.classList.add('letter'); modal.classList.remove('case', 'sheet');
         modal.querySelector('.modal-close').addEventListener('click', function () { modal.close(); });
         if (typeof modal.showModal === 'function') modal.showModal(); else modal.setAttribute('open', '');
         document.body.classList.add('modal-open');

@@ -60,7 +60,7 @@ window.CONTENT = {
         { title: 'Leitura do processo a partir da operação', text: 'Identifico perdas, gargalos e desvios de padrão onde eles acontecem e discuto as soluções com quem executa o trabalho.' },
         { title: 'Melhoria com método e resultado medido', text: 'Aplico SMED, Trabalho Padronizado, análise de causa raiz e PDCA a problemas de setup, tempo de ciclo e desperdício de material.' },
         { title: 'Liderança de equipes de produção', text: 'Conduzo turnos, defino metas, delego conforme a senioridade de cada pessoa e treino operadores nos procedimentos da linha.' },
-        { title: 'Ligação entre operação e engenharia', text: 'Atuei com a Engenharia em programa de Lean Manufacturing e revisei com o engenheiro sênior e o técnico de Processos o método que reduziu pela metade o tempo das trocas de bobinas.' },
+        { title: 'Ligação entre operação e engenharia', text: 'Atuei com a Engenharia em programa de Lean Manufacturing, e o método que criei para as trocas de bobinas foi validado pela Engenharia de Processos e replicado na planta da Dinamarca.' },
       ],
     },
     skills: {
@@ -112,10 +112,11 @@ window.CONTENT = {
           figure: { before: '72 →', from: 72, to: 36, suffix: ' h', label: 'na operação de troca de bobinas: cerca de 50% menos tempo' },
           title: '50% menos tempo na troca de bobinas em risers flexíveis',
           context: 'Em risers longos, cada troca de bobina parava a linha para a substituição, a solda do fio e a inspeção, com uma troca por parada.',
-          summary: 'Identifiquei que era possível agrupar até quatro trocas em uma única parada e desenvolvi os cálculos e a planilha que orientaram a equipe. Na primeira aplicação, a operação caiu de cerca de 72 para 36 horas.',
+          summary: 'Identifiquei que era possível agrupar até quatro trocas em uma única parada e criei a planilha automatizada que gera o plano das bobinas. Na primeira aplicação, a operação caiu de cerca de 72 para 36 horas.',
           badge: 'Reconhecido com carta da liderança da fábrica',
-          tags: ['DMAIC', 'SMED', 'Cronoanálise', 'Planilha de Excel'],
-          ai: 'Usar IA para transformar a especificação do cliente e os comprimentos das bobinas no plano de carregamento, conferir se cada solda cai em uma posição permitida e comparar as cronoanálises de cada aplicação.',
+          proof: 'Método em uso até hoje e replicado na Dinamarca',
+          tags: ['DMAIC', 'SMED', 'Cronoanálise', 'Excel automatizado', 'Poka-Yoke'],
+          ai: 'Usar IA para ler a especificação do cliente e preencher os dados de entrada da planilha, conferir se cada solda cai em uma posição permitida e comparar as cronoanálises de cada aplicação.',
           case: {
             button: 'Ver o projeto completo',
             contributionTitle: 'Minha contribuição',
@@ -136,16 +137,37 @@ window.CONTENT = {
                 'Antes de propor a mudança, fiz a cronoanálise do método anterior: a operação levava cerca de 72 horas. Esse tempo passou a ser a referência para avaliar o novo método.'] },
               { mark: 'A', title: 'Analisar: procedimento interno e especificação do cliente', text: [
                 'Comparei o procedimento interno de fabricação com a especificação do cliente. Ao analisar os critérios de distribuição das soldas, identifiquei que era possível agrupar até quatro trocas na mesma parada, desde que as soldas fossem distribuídas nas posições previstas.'] },
-              { mark: 'I', title: 'Melhorar: cálculos, planilha e SMED', text: [
-                'Para viabilizar o agrupamento, calculei quanto fio deveria ser preparado em cada bobina e onde cada uma deveria ser instalada. As duas decisões precisavam ser tomadas em conjunto, para que as trocas ocorressem no mesmo intervalo e respeitassem os critérios da especificação.',
-                'Transformei os cálculos em uma planilha de Excel para orientar o rebobinamento e o carregamento da máquina, com a identificação de cada bobina, o comprimento de fio previsto e o berço, ou seja, a posição de instalação.',
-                'Apliquei o SMED ao planejar com antecedência a preparação e a identificação das bobinas e ao agrupar trocas que antes exigiam paradas separadas. Revisei os cálculos e o plano com o engenheiro sênior e o técnico de Processos, e a equipe aplicou a proposta na produção seguinte.'] },
+              { mark: 'I', title: 'Melhorar: cálculos, planilha automatizada e SMED', text: [
+                'Para viabilizar o agrupamento, calculei quanto fio deveria ser preparado em cada bobina e onde cada uma deveria ser instalada. As duas decisões precisavam ser tomadas em conjunto, para que as trocas ocorressem no mesmo intervalo e respeitassem os critérios da especificação. Pela complexidade, o cálculo levou três semanas.',
+                'Transformei os cálculos em uma planilha de Excel automatizada, criada por mim e sem apoio de IA. Com poucos dados de entrada, ela gera o plano completo de rebobinamento e de carregamento da máquina.',
+                { sheets: true },
+                'Apliquei o SMED ao planejar com antecedência a preparação e a identificação das bobinas e ao agrupar trocas que antes exigiam paradas separadas.',
+                'Entreguei o plano completo ao engenheiro de processos sênior, que o analisou por uma semana com o técnico de Processos. A revisão confirmou que os cálculos estavam corretos e que o método era uma grande oportunidade de melhoria. A equipe aplicou a proposta na produção seguinte.'] },
               { mark: 'ok', title: 'Resultado: de cerca de 72 para 36 horas', text: [
                 'Cronometrei a primeira aplicação do novo método: 36 horas, contra cerca de 72 horas na cronoanálise inicial. Uma redução de aproximadamente 50% no tempo total da operação de troca de bobinas.'] },
+              { mark: 'C', title: 'Controlar: o método virou padrão', text: [
+                'A planilha passou a orientar o carregamento das bobinas nas produções seguintes. A mesma planilha segue em uso até hoje, e o método foi replicado na planta da NOV na Dinamarca.'] },
               { mark: 'award', title: 'Reconhecimento', text: [
                 'O engenheiro sênior apresentou o projeto e o resultado à gerência de Produção. Algumas semanas depois, a liderança da fábrica me chamou para reconhecer minha contribuição, e recebi uma carta de reconhecimento pelo trabalho.'], letter: true },
             ],
             back: 'Voltar ao projeto',
+            sheets: {
+              zoom: 'Ampliar',
+              hint: 'Arraste para os lados para ver a planilha inteira.',
+              note: 'Telas da planilha original, recortadas e sem dados de identificação do projeto. Toque em uma imagem para ampliar.',
+              items: [
+                { title: 'Poucos dados de entrada, plano completo',
+                  legend: ['Número de fios da gaiola, escolhido em uma lista', 'Dados do tubo e do fio previstos no projeto', 'Metragem que a rebobinadeira prepara em cada bobina, por berço', 'Mapa dos berços da gaiola'],
+                  text: 'Cada grupo de bobinas recebe uma metragem diferente, em “escadinha”, para que as trocas aconteçam nos pontos planejados do tubo.',
+                  alt: 'Planilha Troca de Bobinas: lista de seleção do número de fios, painel de dados do projeto, tabelas de metragem por berço e mapa dos berços da gaiola' },
+                { title: 'Também para três sets de bobinas',
+                  text: 'Em tubos muito longos com fio mais grosso, como o 6x15 mm, cada bobina comporta menos fio. Para esses casos, a planilha calcula o plano com três sets.',
+                  alt: 'Planilha Troca de Bobinas na versão de três sets, com as colunas de metragem dos sets 1, 2 e 3 por berço' },
+                { title: 'Alerta contra erro (Poka-Yoke)',
+                  text: 'Se a metragem calculada ultrapassa a capacidade máxima da bobina, a planilha avisa em vermelho: “Atenção: bobina ultrapassou o limite”.',
+                  alt: 'Planilha Troca de Bobinas com o alerta em vermelho de que a bobina ultrapassou o limite de capacidade' },
+              ],
+            },
           },
         },
         {
@@ -198,7 +220,7 @@ window.CONTENT = {
           period: "out. 2017 a dez. 2024 · 7 anos e 3 meses",
           bullets: [
             {"b": "Liderança de equipes", "t": "Gestão direta de equipes na linha de fabricação de tubos flexíveis, garantindo metas diárias de produção, segurança (HSE), qualidade e BPF."},
-            {"b": "Redução de 50% no tempo de troca de bobinas", "t": "Identificou que era possível agrupar até quatro trocas de bobinas em uma única parada na fabricação de risers flexíveis e desenvolveu os cálculos e a planilha de carregamento que orientaram a equipe. Na primeira aplicação, a operação caiu de cerca de 72 para 36 horas, uma redução de aproximadamente 50%. Reconhecido com carta da liderança da fábrica."},
+            {"b": "Redução de 50% no tempo de troca de bobinas", "t": "Identificou que era possível agrupar até quatro trocas de bobinas em uma única parada na fabricação de risers flexíveis e criou a planilha automatizada que gera o plano de carregamento. Na primeira aplicação, a operação caiu de cerca de 72 para 36 horas, uma redução de aproximadamente 50%. O método segue em uso até hoje, foi replicado na planta da Dinamarca e rendeu uma carta de reconhecimento da liderança da fábrica."},
             {"b": "Experiência Internacional (Dinamarca – 2024)", "t": "Atuação direta por 3 meses na unidade fabril da NOV na Dinamarca, colaborando no mapeamento do fluxo de valor, na padronização de processos e na implantação de gestão visual Lean no ambiente fabril."},
             {"b": "Eliminação de Gargalos & Lean", "t": "Participação no programa de Lean Manufacturing em parceria com a Engenharia no setor de maior gargalo da fábrica, implementando Trabalho Padronizado em 7 meses e reduzindo em 30% o tempo de ciclo das operações."},
             {"b": "Redução de Desperdício de Matéria-Prima", "t": "Desenvolveu e validou projeto de redução de sobra de fio de 80 m para 40 m por bobina em projetos-piloto (cerca de 120 bobinas por projeto), gerando expressiva economia de insumos."},
@@ -375,7 +397,7 @@ window.CONTENT = {
         { title: 'Reading the process from the operation', text: 'I identify losses, bottlenecks and deviations from standard where they happen, and discuss solutions with the people who do the work.' },
         { title: 'Improvement with method and measured results', text: 'I apply SMED, Standardized Work, root cause analysis and PDCA to setup, cycle time and material waste problems.' },
         { title: 'Leading production teams', text: "I run shifts, set targets, delegate according to each person's seniority and train operators in the line's procedures." },
-        { title: 'Bridging operations and engineering', text: 'I worked with Engineering on a Lean Manufacturing program and reviewed with the senior engineer and the Process technician the method that cut coil changeover time in half.' },
+        { title: 'Bridging operations and engineering', text: 'I worked with Engineering on a Lean Manufacturing program, and the method I created for coil changeovers was validated by Process Engineering and replicated at the Denmark plant.' },
       ],
     },
     skills: {
@@ -427,10 +449,11 @@ window.CONTENT = {
           figure: { before: '72 →', from: 72, to: 36, suffix: ' h', label: 'in the coil changeover operation: about 50% less time' },
           title: '50% less time in coil changeovers for flexible risers',
           context: 'In long risers, every coil changeover stopped the line for the replacement, the wire weld and the inspection, one changeover per stop.',
-          summary: 'I identified that up to four changeovers could be grouped into a single stop and developed the calculations and the spreadsheet that guided the team. In the first application, the operation dropped from about 72 to 36 hours.',
+          summary: 'I identified that up to four changeovers could be grouped into a single stop and built the automated spreadsheet that generates the coil plan. In the first application, the operation dropped from about 72 to 36 hours.',
           badge: 'Recognized with a letter from plant leadership',
-          tags: ['DMAIC', 'SMED', 'Time study', 'Excel spreadsheet'],
-          ai: "Use AI to turn the client's specification and the coil lengths into the loading plan, check that every weld falls in an allowed position and compare the time studies of each application.",
+          proof: 'Method still in use today and replicated in Denmark',
+          tags: ['DMAIC', 'SMED', 'Time study', 'Automated Excel', 'Poka-Yoke'],
+          ai: "Use AI to read the client's specification and fill in the spreadsheet inputs, check that every weld falls in an allowed position and compare the time studies of each application.",
           case: {
             button: 'See the full project',
             contributionTitle: 'My contribution',
@@ -451,16 +474,37 @@ window.CONTENT = {
                 'Before proposing the change, I ran a time study of the previous method: the operation took about 72 hours. That time became the baseline for evaluating the new method.'] },
               { mark: 'A', title: "Analyze: internal procedure and client specification", text: [
                 "I compared the internal manufacturing procedure with the client's specification. Analyzing the weld distribution criteria, I identified that up to four changeovers could be grouped into the same stop, as long as the welds were placed in the specified positions."] },
-              { mark: 'I', title: 'Improve: calculations, spreadsheet and SMED', text: [
-                'To make the grouping possible, I calculated how much wire to prepare on each coil and where each coil should be installed. Both decisions had to be made together, so the changeovers could happen in the same interval and meet the specification criteria.',
-                'I turned the calculations into an Excel spreadsheet to guide coil rewinding and machine loading, with each coil ID, the planned wire length and the cradle, that is, the installation position.',
-                'I applied SMED by planning coil preparation and identification in advance and by grouping changeovers that used to require separate stops. I reviewed the calculations and the plan with the senior engineer and the Process technician, and the team applied the proposal in the next production run.'] },
+              { mark: 'I', title: 'Improve: calculations, automated spreadsheet and SMED', text: [
+                'To make the grouping possible, I calculated how much wire to prepare on each coil and where each coil should be installed. Both decisions had to be made together, so the changeovers could happen in the same interval and meet the specification criteria. Because of its complexity, the calculation took three weeks.',
+                'I turned the calculations into an automated Excel spreadsheet, which I built myself, without AI support. From a few inputs, it generates the complete coil rewinding and machine loading plan.',
+                { sheets: true },
+                'I applied SMED by planning coil preparation and identification in advance and by grouping changeovers that used to require separate stops.',
+                'I handed the complete plan to the senior process engineer, who reviewed it for a week with the Process technician. The review confirmed that the calculations were correct and that the method was a major improvement opportunity. The team applied the proposal in the next production run.'] },
               { mark: 'ok', title: 'Result: from about 72 to 36 hours', text: [
                 'I timed the first application of the new method: 36 hours, compared with about 72 hours in the initial time study. A reduction of roughly 50% in the total coil changeover time.'] },
+              { mark: 'C', title: 'Control: the method became the standard', text: [
+                "The spreadsheet started guiding coil loading in the following production runs. The same spreadsheet is still in use today, and the method was replicated at NOV's plant in Denmark."] },
               { mark: 'award', title: 'Recognition', text: [
                 'The senior engineer presented the project and its result to Production management. A few weeks later, plant leadership called me in to recognize my contribution, and I received a recognition letter for the work.'], letter: true },
             ],
             back: 'Back to the project',
+            sheets: {
+              zoom: 'Enlarge',
+              hint: 'Drag sideways to see the whole spreadsheet.',
+              note: 'Screens from the original spreadsheet (in Portuguese), cropped and with no project-identifying data. Tap an image to enlarge it.',
+              items: [
+                { title: 'A few inputs, a complete plan',
+                  legend: ['Number of wires in the cage, picked from a list', 'Pipe and wire data from the project instructions', 'Length the rewinder prepares for each coil, by cradle', 'Map of the cage cradles'],
+                  text: 'Each group of coils gets a different length, in a “staircase” pattern, so the changeovers happen at the planned points along the pipe.',
+                  alt: 'Coil Changeover spreadsheet: drop-down list for the number of wires, project data panel, length tables by cradle and map of the cage cradles' },
+                { title: 'Also for three sets of coils',
+                  text: 'In very long pipes with thicker wire, such as 6x15 mm, each coil holds less wire. For those cases, the spreadsheet calculates the plan with three sets.',
+                  alt: 'Three-set version of the Coil Changeover spreadsheet, with length columns for sets 1, 2 and 3 by cradle' },
+                { title: 'Error-proofing alert (Poka-Yoke)',
+                  text: "If the calculated length exceeds the coil's maximum capacity, the spreadsheet warns in red: “Attention: coil exceeded the limit”.",
+                  alt: 'Coil Changeover spreadsheet showing the red alert that the coil exceeded its capacity limit' },
+              ],
+            },
           },
         },
         {
@@ -513,7 +557,7 @@ window.CONTENT = {
           period: "Oct 2017 – Dec 2024 · 7 years 3 months",
           bullets: [
             {"b": "Team leadership", "t": "Direct management of teams on the flexible pipe production line, ensuring daily production, safety (HSE), quality and GMP targets."},
-            {"b": "50% reduction in coil changeover time", "t": "Identified that up to four coil changeovers could be grouped into a single stop in flexible riser production, and developed the calculations and the loading spreadsheet that guided the team. In the first application, the operation dropped from about 72 to 36 hours, a reduction of roughly 50%. Recognized with a letter from plant leadership."},
+            {"b": "50% reduction in coil changeover time", "t": "Identified that up to four coil changeovers could be grouped into a single stop in flexible riser production, and built the automated spreadsheet that generates the loading plan. In the first application, the operation dropped from about 72 to 36 hours, a reduction of roughly 50%. The method is still in use today, was replicated at the Denmark plant and earned a recognition letter from plant leadership."},
             {"b": "International experience (Denmark – 2024)", "t": "Three months of hands-on work at NOV's manufacturing plant in Denmark, collaborating on value stream mapping, process standardization and the rollout of Lean visual management on the shop floor."},
             {"b": "Bottleneck elimination & Lean", "t": "Took part in the Lean Manufacturing program with Engineering in the plant's main bottleneck area, implementing Standardized Work in 7 months and cutting operations cycle time by 30%."},
             {"b": "Raw material waste reduction", "t": "Developed and validated a project that cut leftover wire from 80 m to 40 m per coil in pilot runs (about 120 coils per run), generating significant material savings."},
