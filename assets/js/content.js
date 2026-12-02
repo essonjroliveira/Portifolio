@@ -154,7 +154,7 @@ window.CONTENT = {
             sheets: {
               zoom: 'Ampliar',
               hint: 'Arraste para os lados para ver a planilha inteira.',
-              note: 'Telas da planilha original, recortadas e sem dados de identificação do projeto. Toque em uma imagem para ampliar.',
+              note: 'Recriei estas telas em Excel para demonstrar o funcionamento do plano de troca de bobinas que desenvolvi e apliquei na NOV Flexbles. As imagens mostram exemplos de uso da planilha. As fórmulas permanecem ocultas. Toque em uma imagem para ampliar.',
               items: [
                 { title: 'Poucos dados de entrada, plano completo',
                   legend: ['Número de fios da gaiola, escolhido em uma lista', 'Dados do tubo e do fio previstos no projeto', 'Metragem que a rebobinadeira prepara em cada bobina, por berço', 'Mapa dos berços da gaiola'],
@@ -491,7 +491,7 @@ window.CONTENT = {
             sheets: {
               zoom: 'Enlarge',
               hint: 'Drag sideways to see the whole spreadsheet.',
-              note: 'Screens from the original spreadsheet (in Portuguese), cropped and with no project-identifying data. Tap an image to enlarge it.',
+              note: 'I recreated these Excel screenshots to demonstrate how the coil change plan I developed and implemented at NOV Flexibles works. The images show examples of how to use the spreadsheet. The formulas remain hidden. Tap an image to enlarge it.',
               items: [
                 { title: 'A few inputs, a complete plan',
                   legend: ['Number of wires in the cage, picked from a list', 'Pipe and wire data from the project instructions', 'Length the rewinder prepares for each coil, by cradle', 'Map of the cage cradles'],
